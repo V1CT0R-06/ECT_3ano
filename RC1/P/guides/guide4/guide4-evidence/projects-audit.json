@@ -1,0 +1,23 @@
+[
+  {
+    "auto_close": true,
+    "auto_open": false,
+    "auto_start": false,
+    "drawing_grid_size": 25,
+    "filename": "guide4.gns3",
+    "grid_size": 75,
+    "name": "guide4",
+    "path": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled",
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "scene_height": 1000,
+    "scene_width": 2000,
+    "show_grid": true,
+    "show_interface_labels": true,
+    "show_layers": false,
+    "snap_to_grid": true,
+    "status": "opened",
+    "supplier": null,
+    "variables": null,
+    "zoom": 42
+  }
+]

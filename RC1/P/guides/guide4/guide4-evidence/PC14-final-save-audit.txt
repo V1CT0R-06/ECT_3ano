@@ -1,0 +1,19 @@
+
+PC14> show ip
+
+NAME        : PC14[1]
+IP/MASK     : 172.25.159.226/29
+GATEWAY     : 172.25.159.225
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86017, 86400/43200/75600
+MAC         : 00:50:79:66:68:0d
+LPORT       : 10106
+RHOST:PORT  : 127.0.0.1:10107
+MTU         : 1500
+
+PC14> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC14> 

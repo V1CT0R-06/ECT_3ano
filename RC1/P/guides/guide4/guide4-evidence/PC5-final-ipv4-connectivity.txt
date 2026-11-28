@@ -1,0 +1,10 @@
+
+PC5> ping 192.168.102.158 -c 5
+
+84 bytes from 192.168.102.158 icmp_seq=1 ttl=61 time=95.473 ms
+84 bytes from 192.168.102.158 icmp_seq=2 ttl=61 time=45.669 ms
+84 bytes from 192.168.102.158 icmp_seq=3 ttl=61 time=38.733 ms
+84 bytes from 192.168.102.158 icmp_seq=4 ttl=61 time=56.801 ms
+84 bytes from 192.168.102.158 icmp_seq=5 ttl=61 time=43.018 ms
+
+PC5> 

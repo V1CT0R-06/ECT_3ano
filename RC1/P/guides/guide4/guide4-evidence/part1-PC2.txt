@@ -1,0 +1,126 @@
+
+PC2> ping 192.168.102.2 -c 5
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=70.616 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=2 ttl=253 time=54.309 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=3 ttl=253 time=34.759 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=4 ttl=253 time=44.669 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=5 ttl=253 time=25.334 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.3 -c 5
+
+84 bytes from 192.168.102.3 icmp_seq=1 ttl=61 time=135.215 ms
+84 bytes from 192.168.102.3 icmp_seq=2 ttl=61 time=49.787 ms
+84 bytes from 192.168.102.3 icmp_seq=3 ttl=61 time=58.648 ms
+84 bytes from 192.168.102.3 icmp_seq=4 ttl=61 time=74.220 ms
+84 bytes from 192.168.102.3 icmp_seq=5 ttl=61 time=60.146 ms
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=187.013 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=86.677 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=30.884 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=53.587 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=36.313 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=49.463 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=29.056 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=36.616 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=58.009 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=41.347 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=57.549 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=34.995 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=61.771 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=43.175 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=41.449 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> ping 192.168.102.2 -c 1 -w 1000
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=46.930 ms
+
+PC2> ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=46.506 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=85.910 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=52.677 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=68.949 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=47.678 ms
+
+PC2> ping 192.168.102.2 -2 -p 80 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=46.183 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=40.704 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=54.307 ms
+
+PC2> ping 192.168.102.2 -2 -p 22 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=60.173 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=58.372 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=38.075 ms
+
+PC2> ping 192.168.102.2 -3 -p 80 -c 3
+
+Connect   80@192.168.102.2 seq=1 ttl=61 time=51.865 ms
+SendData  80@192.168.102.2 seq=1 ttl=61 time=56.195 ms
+Close     80@192.168.102.2 seq=1 ttl=61 time=53.757 ms
+Connect   80@192.168.102.2 seq=2 ttl=61 time=53.496 ms
+SendData  80@192.168.102.2 seq=2 ttl=61 time=38.224 ms
+Close     80@192.168.102.2 seq=2 ttl=61 time=53.461 ms
+Connect   80@192.168.102.2 seq=3 ttl=61 time=49.841 ms
+SendData  80@192.168.102.2 seq=3 ttl=61 time=54.881 ms
+Close     80@192.168.102.2 seq=3 ttl=61 time=54.942 ms
+
+PC2> ping 192.168.102.2 -3 -p 22 -c 3
+
+Connect   22@192.168.102.2 seq=1 ttl=61 time=40.303 ms
+SendData  22@192.168.102.2 seq=1 ttl=61 time=47.654 ms
+Close     22@192.168.102.2 seq=1 ttl=61 time=48.777 ms
+Connect   22@192.168.102.2 seq=2 ttl=61 time=69.732 ms
+SendData  22@192.168.102.2 seq=2 ttl=61 time=54.746 ms
+Close     22@192.168.102.2 seq=2 ttl=61 time=67.224 ms
+Connect   22@192.168.102.2 seq=3 ttl=61 time=38.711 ms
+SendData  22@192.168.102.2 seq=3 ttl=61 time=57.842 ms
+Close     22@192.168.102.2 seq=3 ttl=61 time=63.594 ms
+
+PC2> 

@@ -1,0 +1,56 @@
+
+Welcome to Virtual PC Simulator, version 0.8.3
+Dedicated to Daling.
+Build time: Sep  9 2023 11:22:25
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+PC14> 
+PC14> ip dhcp
+DDORA IP 172.25.159.226/29 GW 172.25.159.225
+
+PC14> show ip
+
+NAME        : PC14[1]
+IP/MASK     : 172.25.159.226/29
+GATEWAY     : 172.25.159.225
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:0d
+LPORT       : 10106
+RHOST:PORT  : 127.0.0.1:10107
+MTU         : 1500
+
+PC14> ping 172.25.159.225 -c 3
+
+84 bytes from 172.25.159.225 icmp_seq=1 ttl=255 time=11.810 ms
+84 bytes from 172.25.159.225 icmp_seq=2 ttl=255 time=6.138 ms
+84 bytes from 172.25.159.225 icmp_seq=3 ttl=255 time=1.522 ms
+
+PC14> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC14> ping 192.168.1.100 -c 3
+
+84 bytes from 192.168.1.100 icmp_seq=1 ttl=61 time=49.651 ms
+84 bytes from 192.168.1.100 icmp_seq=2 ttl=61 time=49.296 ms
+84 bytes from 192.168.1.100 icmp_seq=3 ttl=61 time=42.306 ms
+
+PC14> ping 192.168.102.2 -c 3
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=62 time=42.371 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=62 time=42.249 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=62 time=32.202 ms
+
+PC14> 

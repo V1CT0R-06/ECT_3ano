@@ -1,0 +1,245 @@
+Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+Press ENTER to get the prompt.
+           : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.1.1          192.168.1.1      - 192.168.1.254     0
+R1#show ip dhcp server statistics
+Memory usage         23302
+Address pools        1
+Database agents      0
+Automatic bindings   0
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         0
+DHCPREQUEST          0
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+192.168.1.101       0100.5079.6668.00       Nov 11 2026 11:39 AM    Automatic
+R1#show ip dhcp server statistics
+Memory usage         31753
+Address pools        1
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         2
+DHCPREQUEST          1
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            1
+DHCPACK              1
+DHCPNAK              0
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+192.168.1.101       0100.5079.6668.00       Nov 11 2026 11:39 AM    Automatic
+R1#show ip dhcp server statistics
+Memory usage         31753
+Address pools        1
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         3
+DHCPREQUEST          2
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            2
+DHCPACK              2
+DHCPNAK              0
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+R1#show ip dhcp server statistics
+Memory usage         31494
+Address pools        1
+Database agents      0
+Automatic bindings   0
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         3
+DHCPREQUEST          2
+DHCPDECLINE          0
+DHCPRELEASE          1
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            2
+DHCPACK              2
+DHCPNAK              0
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+192.168.1.102       0100.5079.6668.00       Nov 11 2026 11:39 AM    Automatic
+R1#show ip dhcp server statistics
+Memory usage         39945
+Address pools        1
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         5
+DHCPREQUEST          3
+DHCPDECLINE          0
+DHCPRELEASE          1
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            3
+DHCPACK              3
+DHCPNAK              0
+R1#
+R1#terminal length 0
+R1#terminal width 200
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#interface FastEthernet1/0
+R1(config-if)#ip address 172.25.159.233 255.255.255.252
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#end
+R1#ping 172.25.159.234 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.234, timeout is 2 seconds:
+UUUUU
+Success rate is 0 percent (0/5)
+R1#
+*Nov 10 11:41:15.171: %SYS-5-CONFIG_I: Configured from console by console
+R1#
+*Nov 10 11:41:17.023: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Nov 10 11:41:18.023: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#ip route 172.25.156.0 255.255.252.0 172.25.159.234
+R1(config)#end
+R1#
+*Nov 10 11:41:22.683: %SYS-5-CONFIG_I: Configured from console by console
+R1#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 192.168.3.254 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.3.254
+      172.25.0.0/16 is variably subnetted, 3 subnets, 3 masks
+S        172.25.156.0/22 [1/0] via 172.25.159.234
+C        172.25.159.232/30 is directly connected, FastEthernet1/0
+L        172.25.159.233/32 is directly connected, FastEthernet1/0
+      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.1.0/24 is directly connected, GigabitEthernet0/0
+L        192.168.1.1/32 is directly connected, GigabitEthernet0/0
+      192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.3.0/24 is directly connected, FastEthernet2/0
+L        192.168.3.1/32 is directly connected, FastEthernet2/0
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#service dhcp
+R1(config)#ip dhcp excluded-address 172.25.156.1
+R1(config)#ip dhcp pool VLAN2
+R1(dhcp-config)#network 172.25.156.0 255.255.254.0
+R1(dhcp-config)#default-router 172.25.156.1
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.159.129
+R1(config)#ip dhcp pool VLAN3
+R1(dhcp-config)#network 172.25.159.128 255.255.255.224
+R1(dhcp-config)#default-router 172.25.159.129
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.159.1
+R1(config)#ip dhcp pool VLAN4
+R1(dhcp-config)#network 172.25.159.0 255.255.255.192
+R1(dhcp-config)#default-router 172.25.159.1
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.158.1
+R1(config)#ip dhcp pool VLAN5
+R1(dhcp-config)#network 172.25.158.0 255.255.255.128
+R1(dhcp-config)#default-router 172.25.158.1
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.158.129
+R1(config)#ip dhcp pool VLAN6
+R1(dhcp-config)#network 172.25.158.128 255.255.255.128
+R1(dhcp-config)#default-router 172.25.158.129
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.159.65
+R1(config)#ip dhcp pool VLAN7
+R1(dhcp-config)#network 172.25.159.64 255.255.255.192
+R1(dhcp-config)#default-router 172.25.159.65
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.159.193
+R1(config)#ip dhcp pool VLAN8
+R1(dhcp-config)#network 172.25.159.192 255.255.255.224
+R1(dhcp-config)#default-router 172.25.159.193
+R1(dhcp-config)#exit
+R1(config)#ip dhcp excluded-address 172.25.159.225
+R1(config)#ip dhcp pool VLAN9
+R1(dhcp-config)#network 172.25.159.224 255.255.255.248
+R1(dhcp-config)#default-router 172.25.159.225
+R1(dhcp-config)#exit
+R1(config)#end
+R1#

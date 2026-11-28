@@ -1,0 +1,19 @@
+
+PC7> show ip
+
+NAME        : PC7[1]
+IP/MASK     : 172.25.156.2/23
+GATEWAY     : 172.25.156.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85937, 86400/43200/75600
+MAC         : 00:50:79:66:68:06
+LPORT       : 10092
+RHOST:PORT  : 127.0.0.1:10093
+MTU         : 1500
+
+PC7> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC7> 

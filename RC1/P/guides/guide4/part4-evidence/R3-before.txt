@@ -1,0 +1,117 @@
+��������"Connected to Dynamips VM "R3" (ID 3, type c7200) - Console port
+Press ENTER to get the prompt.
+ol on Interface Ethernet0/0, changed state to down
+*Nov 10 11:24:28.607: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+*Nov 10 11:24:28.623: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+*Nov 10 11:24:28.627: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to up
+*Nov 10 11:24:28.631: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/0, changed state to up
+*Nov 10 11:24:28.647: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/1, changed state to up
+*Nov 10 11:24:29.511: %LINEPROTO-5-UPDOWN: Line protocol on Interface NVI0, changed state to up
+*Nov 10 11:24:30.291: %LINK-5-CHANGED: Interface Ethernet0/0, changed state to administratively down
+*Nov 10 11:24:34.159: %SYS-5-CONFIG_I: Configured from memory by console
+*Nov 10 11:24:34.571: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, 7200 Software (C7200-ADVENTERPRISEK9-M), Version 15.1(4)M2, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+Compiled Mon 26-Sep-11 21:34 by prod_rel_team
+*Nov 10 11:24:34.615: %SNMP-5-COLDSTART: SNMP agent on host R3 is undergoing a cold start
+*Nov 10 11:24:34.679: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Nov 10 11:24:34.679: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Nov 10 11:24:35.947: %LINK-5-CHANGED: Interface FastEthernet1/1, changed state to administratively down
+*Nov 10 11:24:35.991: %LINK-5-CHANGED: Interface FastEthernet2/0, changed state to administratively down
+*Nov 10 11:24:36.015: %LINK-5-CHANGED: Interface FastEthernet2/1, changed state to administratively down
+*Nov 10 11:24:36.947: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to down
+*Nov 10 11:24:36.991: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/0, changed state to down
+*Nov 10 11:24:37.015: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/1, changed state to down����
+R3#
+R3#
+R3#
+R3#show run
+Building configuration...
+
+Current configuration : 1686 bytes
+!
+upgrade fpd auto
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R3
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+ip source-route
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+ --More--         !
+!
+ --More--         no ip domain lookup
+no ipv6 cef
+ --More--         !
+multilink bundle-name authenticated
+ --More--         !
+!
+ --More--         !
+!
+ --More--         !
+!
+ --More--         !
+crypto pki token default removal timeout 0
+ --More--         !
+!
+ --More--         !
+redundancy
+ --More--         !
+!
+ --More--         ip tcp synwait-time 5
+! 
+ --More--         !
+!
+ --More--         !
+!
+ --More--         !
+!
+ --More--         !
+interface Ethernet0/0
+ --More--          no ip address
+ shutdown
+ --More--          duplex auto
+!
+ --More--         interface GigabitEthernet0/0
+ ip address 192.168.102.156 255.255.254.0
+ --More--          ip nat outside
+ ip virtual-reassembly in
+ --More--          duplex full
+ speed 1000
+ --More--          media-type gbic
+ negotiation auto
+ --More--         !
+interface FastEthernet1/0
+ --More--          ip address 192.168.2.1 255.255.255.0
+ ip nat inside
+ --More--          ip virtual-reassembly in
+ duplex auto
+ --More--          speed auto
+!
+ --More--         interface FastEthernet1/1
+ no ip address
+ --More--          shutdown
+ duplex auto
+ --More--          speed auto
+!
+ --More--         
+R3#erminal length 0
+     ^
+% Invalid input detected at '^' marker.
+
+R3#show running-config
+Building configuration...

@@ -1,0 +1,19 @@
+
+PC10> show ip
+
+NAME        : PC10[1]
+IP/MASK     : 172.25.158.2/25
+GATEWAY     : 172.25.158.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85972, 86400/43200/75600
+MAC         : 00:50:79:66:68:09
+LPORT       : 10098
+RHOST:PORT  : 127.0.0.1:10099
+MTU         : 1500
+
+PC10> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC10> 

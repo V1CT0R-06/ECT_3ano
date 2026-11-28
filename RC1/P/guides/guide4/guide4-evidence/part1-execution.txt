@@ -1,0 +1,628 @@
+{'capture_compute_id': 'local', 'capture_file_name': '1-2-dynamic-b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/1-2-dynamic-b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee.pcap', 'capturing': True, 'filters': {}, 'link_id': 'b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'g0/0', 'x': 33, 'y': 62}, 'node_id': '5985ff57-c0f8-45ad-b614-e90514c6ec0a', 'port_number': 0}, {'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e0', 'x': 35, 'y': -24}, 'node_id': 'e6f0f987-f869-43ff-b025-ed24c56c7953', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+{'capture_compute_id': 'local', 'capture_file_name': '1-2-dynamic-7a872540-540a-43c2-a387-0a7b258b111e.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/1-2-dynamic-7a872540-540a-43c2-a387-0a7b258b111e.pcap', 'capturing': True, 'filters': {}, 'link_id': '7a872540-540a-43c2-a387-0a7b258b111e', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e2', 'x': 44, 'y': 43}, 'node_id': 'c9eda2f4-8297-40d8-b56d-68e4946a5582', 'port_number': 2}, {'adapter_number': 1, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'f1/0', 'x': 39, 'y': -24}, 'node_id': '5985ff57-c0f8-45ad-b614-e90514c6ec0a', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+R3 clear ip nat translation * 
+clear ip nat translation *
+R3#
+R3 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#
+R3 no ip nat inside source list 2 pool MYNATPOOL overload 
+no ip nat inside source list 2 pool MYNATPOOL overload
+R3(config)#
+R3 ip nat inside source list 2 pool MYNATPOOL 
+ip nat inside source list 2 pool MYNATPOOL
+R3(config)#
+R3 end 
+end
+R3#
+PC1 ping 192.168.102.2 -c 5 
+ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=222.885 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=74.810 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=59.312 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=56.356 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=60.473 ms
+
+PC1> 
+PC2 ping 192.168.102.2 -c 5 
+ping 192.168.102.2 -c 5
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=70.616 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=2 ttl=253 time=54.309 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=3 ttl=253 time=34.759 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=4 ttl=253 time=44.669 ms (ICMP type:3, code:1, Destination host unreachable)
+*192.168.2.1 icmp_seq=5 ttl=253 time=25.334 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+R3 show ip nat translations 
+
+*Nov 10 11:36:16.995: %SYS-5-CONFIG_I: Configured from console by console
+R3#
+R3 show ip nat statistics 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:45313 192.168.1.100:45313  192.168.102.2:45313   192.168.102.2:45313
+icmp 192.168.102.157:45569 192.168.1.100:45569  192.168.102.2:45569   192.168.102.2:45569
+icmp 192.168.102.157:45825 192.168.1.100:45825  192.168.102.2:45825   192.168.102.2:45825
+icmp 192.168.102.157:46081 192.168.1.100:46081  192.168.102.2:46081   192.168.102.2:46081
+icmp 192.168.102.157:46337 192.168.1.100:46337  192.168.102.2:46337   192.168.102.2:46337
+--- 192.168.102.157       192.168.1.100         ---                   ---
+R3#show ip nat statistics
+Total active translations: 6 (0 static, 6 dynamic; 5 extended)
+Peak translations: 6, occurred 00:00:06 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 10  Misses: 0
+CEF Translated packets: 10, CEF Punted packets: 5
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 2] access-list 2 pool MYNATPOOL refcount 6
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 5
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#
+R3 clear ip nat translation * 
+clear ip nat translation *
+R3#
+PC2 ping 192.168.102.3 -c 5 
+ping 192.168.102.3 -c 5
+
+84 bytes from 192.168.102.3 icmp_seq=1 ttl=61 time=135.215 ms
+84 bytes from 192.168.102.3 icmp_seq=2 ttl=61 time=49.787 ms
+84 bytes from 192.168.102.3 icmp_seq=3 ttl=61 time=58.648 ms
+84 bytes from 192.168.102.3 icmp_seq=4 ttl=61 time=74.220 ms
+84 bytes from 192.168.102.3 icmp_seq=5 ttl=61 time=60.146 ms
+
+PC2> 
+R3 show ip nat translations 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:48129 192.168.1.200:48129  192.168.102.3:48129   192.168.102.3:48129
+icmp 192.168.102.157:48385 192.168.1.200:48385  192.168.102.3:48385   192.168.102.3:48385
+icmp 192.168.102.157:48641 192.168.1.200:48641  192.168.102.3:48641   192.168.102.3:48641
+icmp 192.168.102.157:48897 192.168.1.200:48897  192.168.102.3:48897   192.168.102.3:48897
+icmp 192.168.102.157:49153 192.168.1.200:49153  192.168.102.3:49153   192.168.102.3:49153
+--- 192.168.102.157       192.168.1.200         ---                   ---
+R3#
+R3 show ip nat statistics 
+show ip nat statistics
+Total active translations: 6 (0 static, 6 dynamic; 5 extended)
+Peak translations: 6, occurred 00:00:12 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 20  Misses: 0
+CEF Translated packets: 20, CEF Punted packets: 5
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 2] access-list 2 pool MYNATPOOL refcount 6
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 5
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#
+R3 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#
+R3 ip nat translation timeout 60 
+ip nat translation timeout 60
+R3(config)#
+R3 end 
+end
+R3#
+R3 clear ip nat translation * 
+clear ip nat translation *
+R3#
+PC1 ping 192.168.102.2 -c 5 
+ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=71.023 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=62.844 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=41.464 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=59.614 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=83.354 ms
+
+PC1> 
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=187.013 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 1.19
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=86.677 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 5.3
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=30.884 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 9.36
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=53.587 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 13.44
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=36.313 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 17.52
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=49.463 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 21.61
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=29.056 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 25.69
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=36.616 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 29.78
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=58.009 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 33.86
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=41.347 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 37.94
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=57.549 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 42.03
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=34.995 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 46.12
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=61.771 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 50.21
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=43.175 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 54.31
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=41.449 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 58.39
+PC2 ping 192.168.102.2 -c 1 -w 1000 
+ping 192.168.102.2 -c 1 -w 1000
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=46.930 ms
+
+PC2> 
+TIMEOUT-EXPERIMENT elapsed 62.53
+R3 show ip nat translations 
+
+*Nov 10 11:36:33.971: %SYS-5-CONFIG_I: Configured from console by console
+R3#
+R3 show ip nat statistics 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1282 192.168.1.200:1282    192.168.102.2:1282    192.168.102.2:1282
+--- 192.168.102.157       192.168.1.200         ---                   ---
+R3#
+R3 configure terminal 
+show ip nat statistics
+Total active translations: 2 (0 static, 2 dynamic; 1 extended)
+Peak translations: 6, occurred 00:01:20 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 32  Misses: 0
+CEF Translated packets: 32, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 2] access-list 2 pool MYNATPOOL refcount 2
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#
+R3 ip nat translation timeout 86400 
+ip nat translation timeout 86400
+R3(config)#
+R3 end 
+end
+R3#
+R3 clear ip nat translation * 
+clear ip nat translation *
+R3#
+R3 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#
+R3 no ip nat inside source list 2 pool MYNATPOOL 
+no ip nat inside source list 2 pool MYNATPOOL
+R3(config)#
+R3 ip nat inside source list 2 pool MYNATPOOL overload 
+ip nat inside source list 2 pool MYNATPOOL overload
+R3(config)#
+R3 end 
+end
+R3#
+{'capture_compute_id': 'local', 'capture_file_name': '1-3-pat-b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/1-3-pat-b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee.pcap', 'capturing': True, 'filters': {}, 'link_id': 'b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'g0/0', 'x': 33, 'y': 62}, 'node_id': '5985ff57-c0f8-45ad-b614-e90514c6ec0a', 'port_number': 0}, {'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e0', 'x': 35, 'y': -24}, 'node_id': 'e6f0f987-f869-43ff-b025-ed24c56c7953', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+{'capture_compute_id': 'local', 'capture_file_name': '1-3-pat-7a872540-540a-43c2-a387-0a7b258b111e.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/1-3-pat-7a872540-540a-43c2-a387-0a7b258b111e.pcap', 'capturing': True, 'filters': {}, 'link_id': '7a872540-540a-43c2-a387-0a7b258b111e', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e2', 'x': 44, 'y': 43}, 'node_id': 'c9eda2f4-8297-40d8-b56d-68e4946a5582', 'port_number': 2}, {'adapter_number': 1, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'f1/0', 'x': 39, 'y': -24}, 'node_id': '5985ff57-c0f8-45ad-b614-e90514c6ec0a', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+PC1 ping 192.168.102.2 -c 5 
+ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=60.192 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=72.933 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=56.755 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=60.165 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=41.565 ms
+
+PC1> 
+PC2 ping 192.168.102.2 -c 5 
+ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=46.506 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=85.910 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=52.677 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=68.949 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=47.678 ms
+
+PC2> 
+R3 show ip nat translations 
+
+*Nov 10 11:37:42.119: %SYS-5-CONFIG_I: Configured from console by console
+*Nov 10 11:37:42.287: %SYS-5-CONFIG_I: Configured from console by console
+R3#
+R3 show ip nat statistics 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+R3#show ip nat statistics
+Total active translations: 10 (0 static, 10 dynamic; 10 extended)
+Peak translations: 10, occurred 00:00:01 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 52  Misses: 0
+CEF Translated packets: 52, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 10
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#
+PC1 ping 192.168.102.2 -2 -p 80 -c 3 
+ping 192.168.102.2 -2 -p 80 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=61.102 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=64.387 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=41.504 ms
+
+PC1> 
+PC1 ping 192.168.102.2 -2 -p 22 -c 3 
+ping 192.168.102.2 -2 -p 22 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=65.107 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=53.319 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=73.799 ms
+
+PC1> 
+PC1 ping 192.168.102.2 -3 -p 80 -c 3 
+ping 192.168.102.2 -3 -p 80 -c 3
+
+Connect   80@192.168.102.2 seq=1 ttl=61 time=46.502 ms
+SendData  80@192.168.102.2 seq=1 ttl=61 time=45.685 ms
+Close     80@192.168.102.2 seq=1 ttl=61 time=45.449 ms
+Connect   80@192.168.102.2 seq=2 ttl=61 time=47.808 ms
+SendData  80@192.168.102.2 seq=2 ttl=61 time=42.344 ms
+Close     80@192.168.102.2 seq=2 ttl=61 time=69.710 ms
+Connect   80@192.168.102.2 seq=3 ttl=61 time=57.593 ms
+SendData  80@192.168.102.2 seq=3 ttl=61 time=50.007 ms
+Close     80@192.168.102.2 seq=3 ttl=61 time=62.324 ms
+
+PC1> 
+PC1 ping 192.168.102.2 -3 -p 22 -c 3 
+ping 192.168.102.2 -3 -p 22 -c 3
+
+Connect   22@192.168.102.2 seq=1 ttl=61 time=45.807 ms
+SendData  22@192.168.102.2 seq=1 ttl=61 time=43.485 ms
+Close     22@192.168.102.2 seq=1 ttl=61 time=44.674 ms
+Connect   22@192.168.102.2 seq=2 ttl=61 time=41.429 ms
+SendData  22@192.168.102.2 seq=2 ttl=61 time=48.487 ms
+Close     22@192.168.102.2 seq=2 ttl=61 time=44.990 ms
+Connect   22@192.168.102.2 seq=3 ttl=61 time=55.792 ms
+SendData  22@192.168.102.2 seq=3 ttl=61 time=37.891 ms
+Close     22@192.168.102.2 seq=3 ttl=61 time=49.250 ms
+
+PC1> 
+R3 show ip nat translations 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+tcp 192.168.102.157:14503 192.168.1.100:14503   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:17163 192.168.1.100:17163   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:19241 192.168.1.100:19241   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:28458 192.168.1.100:28458   192.168.102.2:22      192.168.102.2:22
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+R3#
+R3 show ip nat statistics 
+show ip nat statistics
+Total active translations: 14 (0 static, 14 dynamic; 14 extended)
+Peak translations: 14, occurred 00:00:02 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 118  Misses: 0
+CEF Translated packets: 118, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 14
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#
+PC2 ping 192.168.102.2 -2 -p 80 -c 3 
+ping 192.168.102.2 -2 -p 80 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=46.183 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=40.704 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=54.307 ms
+
+PC2> 
+PC2 ping 192.168.102.2 -2 -p 22 -c 3 
+ping 192.168.102.2 -2 -p 22 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=60.173 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=58.372 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=38.075 ms
+
+PC2> 
+PC2 ping 192.168.102.2 -3 -p 80 -c 3 
+ping 192.168.102.2 -3 -p 80 -c 3
+
+Connect   80@192.168.102.2 seq=1 ttl=61 time=51.865 ms
+SendData  80@192.168.102.2 seq=1 ttl=61 time=56.195 ms
+Close     80@192.168.102.2 seq=1 ttl=61 time=53.757 ms
+Connect   80@192.168.102.2 seq=2 ttl=61 time=53.496 ms
+SendData  80@192.168.102.2 seq=2 ttl=61 time=38.224 ms
+Close     80@192.168.102.2 seq=2 ttl=61 time=53.461 ms
+Connect   80@192.168.102.2 seq=3 ttl=61 time=49.841 ms
+SendData  80@192.168.102.2 seq=3 ttl=61 time=54.881 ms
+Close     80@192.168.102.2 seq=3 ttl=61 time=54.942 ms
+
+PC2> 
+PC2 ping 192.168.102.2 -3 -p 22 -c 3 
+ping 192.168.102.2 -3 -p 22 -c 3
+
+Connect   22@192.168.102.2 seq=1 ttl=61 time=40.303 ms
+SendData  22@192.168.102.2 seq=1 ttl=61 time=47.654 ms
+Close     22@192.168.102.2 seq=1 ttl=61 time=48.777 ms
+Connect   22@192.168.102.2 seq=2 ttl=61 time=69.732 ms
+SendData  22@192.168.102.2 seq=2 ttl=61 time=54.746 ms
+Close     22@192.168.102.2 seq=2 ttl=61 time=67.224 ms
+Connect   22@192.168.102.2 seq=3 ttl=61 time=38.711 ms
+SendData  22@192.168.102.2 seq=3 ttl=61 time=57.842 ms
+Close     22@192.168.102.2 seq=3 ttl=61 time=63.594 ms
+
+PC2> 
+R3 show ip nat translations 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+tcp 192.168.102.157:14503 192.168.1.100:14503   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:17163 192.168.1.100:17163   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:19241 192.168.1.100:19241   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:28458 192.168.1.100:28458   192.168.102.2:22      192.168.102.2:22
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+udp 192.168.102.157:9736  192.168.1.200:9736    192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:11363 192.168.1.200:11363   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:30135 192.168.1.200:30135   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:64040 192.168.1.200:64040   192.168.102.2:80      192.168.102.2:80
+R3#
+R3 show ip nat statistics 
+show ip nat statistics
+Total active translations: 18 (0 static, 18 dynamic; 18 extended)
+Peak translations: 18, occurred 00:00:02 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 184  Misses: 0
+CEF Translated packets: 184, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 18
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#
+{'capture_compute_id': 'local', 'capture_file_name': '1-4-static-b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/1-4-static-b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee.pcap', 'capturing': True, 'filters': {}, 'link_id': 'b4fbbb0a-ea05-4f0f-ba05-76bd730b6dee', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'g0/0', 'x': 33, 'y': 62}, 'node_id': '5985ff57-c0f8-45ad-b614-e90514c6ec0a', 'port_number': 0}, {'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e0', 'x': 35, 'y': -24}, 'node_id': 'e6f0f987-f869-43ff-b025-ed24c56c7953', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+{'capture_compute_id': 'local', 'capture_file_name': '1-4-static-7a872540-540a-43c2-a387-0a7b258b111e.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/1-4-static-7a872540-540a-43c2-a387-0a7b258b111e.pcap', 'capturing': True, 'filters': {}, 'link_id': '7a872540-540a-43c2-a387-0a7b258b111e', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e2', 'x': 44, 'y': 43}, 'node_id': 'c9eda2f4-8297-40d8-b56d-68e4946a5582', 'port_number': 2}, {'adapter_number': 1, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'f1/0', 'x': 39, 'y': -24}, 'node_id': '5985ff57-c0f8-45ad-b614-e90514c6ec0a', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+PC5 ping 192.168.1.100 -c 3 
+ping 192.168.1.100 -c 3
+
+No gateway found
+
+PC5> 
+R3 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#
+R3 ip nat inside source static 192.168.1.100 192.168.102.158 
+ip nat inside source static 192.168.1.100 192.168.102.158
+R3(config)#
+R3 end 
+end
+R3#
+PC5 ping 192.168.102.158 -c 5 
+ping 192.168.102.158 -c 5
+
+84 bytes from 192.168.102.158 icmp_seq=1 ttl=61 time=68.479 ms
+84 bytes from 192.168.102.158 icmp_seq=2 ttl=61 time=58.963 ms
+84 bytes from 192.168.102.158 icmp_seq=3 ttl=61 time=51.514 ms
+84 bytes from 192.168.102.158 icmp_seq=4 ttl=61 time=41.860 ms
+84 bytes from 192.168.102.158 icmp_seq=5 ttl=61 time=72.819 ms
+
+PC5> 
+R3 show ip nat translations 
+
+*Nov 10 11:38:17.899: %SYS-5-CONFIG_I: Configured from console by console
+R3#
+R3 show ip nat statistics 
+show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+icmp 192.168.102.158:10754 192.168.1.100:10754  192.168.102.2:10754   192.168.102.2:10754
+icmp 192.168.102.158:11010 192.168.1.100:11010  192.168.102.2:11010   192.168.102.2:11010
+icmp 192.168.102.158:11266 192.168.1.100:11266  192.168.102.2:11266   192.168.102.2:11266
+icmp 192.168.102.158:11522 192.168.1.100:11522  192.168.102.2:11522   192.168.102.2:11522
+icmp 192.168.102.158:11778 192.168.1.100:11778  192.168.102.2:11778   192.168.102.2:11778
+tcp 192.168.102.157:14503 192.168.1.100:14503   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:17163 192.168.1.100:17163   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:19241 192.168.1.100:19241   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:28458 192.168.1.100:28458   192.168.102.2:22      192.168.102.2:22
+--- 192.168.102.158       192.168.1.100         ---                   ---
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+udp 192.168.102.157:9736  192.168.1.200:9736    192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:11363 192.168.1.200:11363   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:30135 192.168.1.200:30135   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:64040 192.168.1.200:64040   192.168.102.2:80      192.168.102.2:80
+R3#show ip nat statistics
+Total active translations: 24 (1 static, 23 dynamic; 23 extended)
+Peak translations: 24, occurred 00:00:01 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 194  Misses: 0
+CEF Translated packets: 194, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 18
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#

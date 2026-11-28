@@ -1,0 +1,35 @@
+
+PC3> ip dhcp
+DDORA IP 192.168.3.2/24 GW 192.168.3.1
+
+PC3> show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.3.2/24
+GATEWAY     : 192.168.3.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:02
+LPORT       : 10040
+RHOST:PORT  : 127.0.0.1:10041
+MTU         : 1500
+
+PC3> ping 192.168.102.2 -c 3
+
+Redirect Network, gateway 192.168.3.1 -> 192.168.3.254
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=62 time=39.332 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=62 time=38.785 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=62 time=29.822 ms
+
+PC3> ip dhcp -x
+
+PC3> ip 192.168.3.33/24 192.168.3.1
+Checking for duplicate address...
+PC3 : 192.168.3.33 255.255.255.0 gateway 192.168.3.1
+
+PC3> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC3> 

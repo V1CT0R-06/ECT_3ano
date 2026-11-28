@@ -1,0 +1,44 @@
+
+Welcome to Virtual PC Simulator, version 0.8.3
+Dedicated to Daling.
+Build time: Sep  9 2023 11:22:25
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+Checking for duplicate address...
+PC4 : 192.168.2.22 255.255.255.0 gateway 192.168.2.254
+
+PC4> 
+PC4> show ip
+
+NAME        : PC4[1]
+IP/MASK     : 192.168.2.22/24
+GATEWAY     : 192.168.2.254
+DNS         : 
+MAC         : 00:50:79:66:68:03
+LPORT       : 10042
+RHOST:PORT  : 127.0.0.1:10043
+MTU         : 1500
+
+PC4> show ipv6
+
+NAME              : PC4[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6803/64
+GLOBAL SCOPE      : 
+DNS               : 
+ROUTER LINK-LAYER : 
+MAC               : 00:50:79:66:68:03
+LPORT             : 10042
+RHOST:PORT        : 127.0.0.1:10043
+MTU:              : 1500
+
+PC4> 

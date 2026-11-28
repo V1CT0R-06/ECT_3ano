@@ -1,0 +1,320 @@
+Connected to Dynamips VM "R2" (ID 2, type c7200) - Console port
+Press ENTER to get the prompt.
+16.055: %IFMGR-7-NO_IFINDEX_FILE: Unable to open nvram:/ifIndex-table No such file or directory
+*Nov 10 11:24:26.879: %LINEPROTO-5-UPDOWN: Line protocol on Interface VoIP-Null0, changed state to up
+*Nov 10 11:24:26.887: %LINK-3-UPDOWN: Interface Ethernet0/0, changed state to up
+*Nov 10 11:24:26.895: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up
+*Nov 10 11:24:26.903: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Nov 10 11:24:26.911: %LINK-3-UPDOWN: Interface FastEthernet1/1, changed state to up
+*Nov 10 11:24:26.915: %LINK-3-UPDOWN: Interface FastEthernet2/0, changed state to up
+*Nov 10 11:24:26.923: %LINK-3-UPDOWN: Interface FastEthernet2/1, changed state to up
+*Nov 10 11:24:28.019: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/0, changed state to down
+*Nov 10 11:24:28.023: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+*Nov 10 11:24:28.023: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to down
+*Nov 10 11:24:28.027: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to down
+*Nov 10 11:24:28.027: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/0, changed state to up
+*Nov 10 11:24:28.027: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet2/1, changed state to down
+*Nov 10 11:24:28.123: %SYS-5-CONFIG_I: Configured from memory by console
+*Nov 10 11:24:28.447: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, 7200 Software (C7200-ADVENTERPRISEK9-M), Version 15.1(4)M2, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2011 by Cisco Systems, Inc.
+Compiled Mon 26-Sep-11 21:34 by prod_rel_team
+*Nov 10 11:24:28.483: %SNMP-5-COLDSTART: SNMP agent on host R2 is undergoing a cold start
+*Nov 10 11:24:28.551: %CRYPTO-6-ISAKMP_ON_OFF: ISAKMP is OFF
+*Nov 10 11:24:28.555: %CRYPTO-6-GDOI_ON_OFF: GDOI is OFF
+*Nov 10 11:24:29.491: %LINK-5-CHANGED: Interface Ethernet0/0, changed state to administratively down
+*Nov 10 11:24:29.711: %LINK-5-CHANGED: Interface FastEthernet1/0, changed state to administratively down
+*Nov 10 11:24:29.807: %LINK-5-CHANGED: Interface FastEthernet1/1, changed state to administratively down
+*Nov 10 11:24:29.895: %LINK-5-CHANGED: Interface FastEthernet2/1, changed state to administratively down
+R2#terminal length 0
+R2#show running-config
+Building configuration...
+
+Current configuration : 1467 bytes
+!
+upgrade fpd auto
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+ip source-route
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+!
+no ip domain lookup
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+crypto pki token default removal timeout 0
+!
+!
+!
+redundancy
+!
+!
+ip tcp synwait-time 5
+! 
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ no ip address
+ shutdown
+ duplex auto
+!
+interface GigabitEthernet0/0
+ ip address 192.168.2.254 255.255.255.0
+ duplex full
+ speed 1000
+ media-type gbic
+ negotiation auto
+!
+interface FastEthernet1/0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/0
+ ip address 192.168.3.254 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip route 0.0.0.0 0.0.0.0 192.168.2.1
+ip route 192.168.1.0 255.255.255.0 192.168.3.1
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+mgcp profile default
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+ transport input all
+!
+end
+
+R2#
+R2#terminal length 0
+R2#terminal width 200
+R2#show running-config
+Building configuration...
+
+Current configuration : 1467 bytes
+!
+upgrade fpd auto
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+ip source-route
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+!
+no ip domain lookup
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+crypto pki token default removal timeout 0
+!
+!
+!
+redundancy
+!
+!
+ip tcp synwait-time 5
+! 
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ no ip address
+ shutdown
+ duplex auto
+!
+interface GigabitEthernet0/0
+ ip address 192.168.2.254 255.255.255.0
+ duplex full
+ speed 1000
+ media-type gbic
+ negotiation auto
+!
+interface FastEthernet1/0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/0
+ ip address 192.168.3.254 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip route 0.0.0.0 0.0.0.0 192.168.2.1
+ip route 192.168.1.0 255.255.255.0 192.168.3.1
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+mgcp profile default
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+ transport input all
+!
+end
+
+R2#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 192.168.2.1 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.2.1
+S     192.168.1.0/24 [1/0] via 192.168.3.1
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, GigabitEthernet0/0
+L        192.168.2.254/32 is directly connected, GigabitEthernet0/0
+      192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.3.0/24 is directly connected, FastEthernet2/0
+L        192.168.3.254/32 is directly connected, FastEthernet2/0
+R2#

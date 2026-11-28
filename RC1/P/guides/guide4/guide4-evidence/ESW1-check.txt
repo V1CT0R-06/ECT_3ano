@@ -1,0 +1,151 @@
+Connected to Dynamips VM "ESW1" (ID 4, type c3725) - Console port
+Press ENTER to get the prompt.
+king      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     none
+Fa1/1     none
+Fa1/2     none
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#interface FastEthernet0/0
+ESW1(config-if)#ip address 172.25.159.234 255.255.255.252
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface FastEthernet0/1
+ESW1(config-if)#ip address 172.25.159.238 255.255.255.252
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#end
+ESW1#
+*Mar  1 00:00:50.515: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#ping 172.25.159.233 repeat 5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.233, timeout is 2 seconds:
+
+*Mar  1 00:00:51.683: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Mar  1 00:00:52.243: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+*Mar  1 00:00:52.819: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up.
+*Mar  1 00:00:53.243: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up.!!!
+Success rate is 60 percent (3/5), round-trip min/avg/max = 88/89/92 ms
+ESW1#ping 172.25.159.237 repeat 5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.237, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 60/67/88 ms
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#ip route 0.0.0.0 0.0.0.0 172.25.159.237
+ESW1(config)#end
+ESW1#show ip route
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is 172.25.159.237 to network 0.0.0.0
+
+     172.25.0.0/30 is subnetted, 2 subnets
+C       172.25.159.232 is directly connected, FastEthernet0/0
+C       172.25.159.236 is directly connected, FastEthernet0/1
+S*   0.0.0.0/0 [1/0] via 172.25.159.237
+ESW1#
+*Mar  1 00:01:01.191: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#interface Vlan2
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan3
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan4
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan5
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan6
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan7
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#end
+ESW1#
+*Mar  1 00:01:07.011: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#
+*Mar  1 00:01:11.159: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan2, changed state to up
+*Mar  1 00:01:11.171: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan3, changed state to up
+*Mar  1 00:01:11.191: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan4, changed state to up
+*Mar  1 00:01:11.195: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan5, changed state to up
+*Mar  1 00:01:11.199: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan6, changed state to up
+*Mar  1 00:01:11.223: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan7, changed state to up
+ESW1#
+ESW1#terminal length 0
+ESW1#terminal width 200
+ESW1#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            172.25.159.234  YES manual up                    up      
+FastEthernet0/1            172.25.159.238  YES manual up                    up      
+FastEthernet1/0            unassigned      YES unset  up                    up      
+FastEthernet1/1            unassigned      YES unset  up                    up      
+FastEthernet1/2            unassigned      YES unset  up                    up      
+FastEthernet1/3            unassigned      YES unset  up                    down    
+FastEthernet1/4            unassigned      YES unset  up                    down    
+FastEthernet1/5            unassigned      YES unset  up                    down    
+FastEthernet1/6            unassigned      YES unset  up                    down    
+FastEthernet1/7            unassigned      YES unset  up                    down    
+FastEthernet1/8            unassigned      YES unset  up                    down    
+FastEthernet1/9            unassigned      YES unset  up                    down    
+FastEthernet1/10           unassigned      YES unset  up                    down    
+FastEthernet1/11           unassigned      YES unset  up                    down    
+FastEthernet1/12           unassigned      YES unset  up                    down    
+FastEthernet1/13           unassigned      YES unset  up                    down    
+FastEthernet1/14           unassigned      YES unset  up                    down    
+FastEthernet1/15           unassigned      YES unset  up                    down    
+Vlan1                      unassigned      YES NVRAM  administratively down down    
+Vlan2                      172.25.156.1    YES manual up                    up      
+Vlan3                      172.25.159.129  YES manual up                    up      
+Vlan4                      172.25.159.1    YES manual up                    up      
+Vlan5                      172.25.158.1    YES manual up                    up      
+Vlan6                      172.25.158.129  YES manual up                    up      
+Vlan7                      172.25.159.65   YES manual up                    up      
+ESW1#show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa1/0     on           802.1q         trunking      1
+Fa1/1     on           802.1q         trunking      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+ESW1#

@@ -1,0 +1,40 @@
+
+PC8> ip dhcp
+DDORA IP 172.25.159.130/27 GW 172.25.159.129
+
+PC8> show ip
+
+NAME        : PC8[1]
+IP/MASK     : 172.25.159.130/27
+GATEWAY     : 172.25.159.129
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:07
+LPORT       : 10094
+RHOST:PORT  : 127.0.0.1:10095
+MTU         : 1500
+
+PC8> ping 172.25.159.129 -c 3
+
+84 bytes from 172.25.159.129 icmp_seq=1 ttl=255 time=2.904 ms
+84 bytes from 172.25.159.129 icmp_seq=2 ttl=255 time=3.173 ms
+172.25.159.129 icmp_seq=3 timeout
+
+PC8> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC8> ping 192.168.1.100 -c 3
+
+84 bytes from 192.168.1.100 icmp_seq=1 ttl=62 time=35.452 ms
+84 bytes from 192.168.1.100 icmp_seq=2 ttl=62 time=45.773 ms
+84 bytes from 192.168.1.100 icmp_seq=3 ttl=62 time=41.632 ms
+
+PC8> ping 192.168.102.2 -c 3
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=47.797 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=51.954 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=40.796 ms
+
+PC8> 

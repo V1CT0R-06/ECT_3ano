@@ -1,0 +1,19 @@
+
+PC12> show ip
+
+NAME        : PC12[1]
+IP/MASK     : 172.25.159.66/26
+GATEWAY     : 172.25.159.65
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85994, 86400/43200/75600
+MAC         : 00:50:79:66:68:0b
+LPORT       : 10102
+RHOST:PORT  : 127.0.0.1:10103
+MTU         : 1500
+
+PC12> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC12> 

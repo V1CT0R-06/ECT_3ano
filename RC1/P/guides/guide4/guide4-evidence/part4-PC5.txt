@@ -1,0 +1,53 @@
+
+PC5> ip auto
+GLOBAL SCOPE      : 2001:5755:1:1:2050:79ff:fe66:6804/64
+ROUTER LINK-LAYER : ca:03:d2:0b:00:08
+
+PC5> show ipv6
+
+NAME              : PC5[1]
+LINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6804/64
+GLOBAL SCOPE      : 2001:5755:1:1:2050:79ff:fe66:6804/64
+DNS               : 
+ROUTER LINK-LAYER : ca:03:d2:0b:00:08
+MAC               : 00:50:79:66:68:04
+LPORT             : 10044
+RHOST:PORT        : 127.0.0.1:10045
+MTU:              : 1500
+
+PC5> show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.102.2/23
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 10044
+RHOST:PORT  : 127.0.0.1:10045
+MTU         : 1500
+
+PC5> ping FE80::C803:D2FF:FE0B:8 -c 5
+
+FE80::C803:D2FF:FE0B:8 icmp6_seq=1 ttl=64 time=39.939 ms
+FE80::C803:D2FF:FE0B:8 icmp6_seq=2 ttl=64 time=9.892 ms
+FE80::C803:D2FF:FE0B:8 icmp6_seq=3 ttl=64 time=3.388 ms
+FE80::C803:D2FF:FE0B:8 icmp6_seq=4 ttl=64 time=13.357 ms
+FE80::C803:D2FF:FE0B:8 icmp6_seq=5 ttl=64 time=11.381 ms
+
+PC5> ping 2001:5755:1:1::156 -c 5
+
+2001:5755:1:1::156 icmp6_seq=1 ttl=64 time=10.987 ms
+2001:5755:1:1::156 icmp6_seq=2 ttl=64 time=2.856 ms
+2001:5755:1:1::156 icmp6_seq=3 ttl=64 time=3.026 ms
+2001:5755:1:1::156 icmp6_seq=4 ttl=64 time=12.926 ms
+2001:5755:1:1::156 icmp6_seq=5 ttl=64 time=11.948 ms
+
+PC5> ping 2001:5755:1:2:C803:D2FF:FE0B:8 -c 5
+
+host (2001:5755:1:2:C803:D2FF:FE0B:8) not reachable
+
+PC5> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC5> 

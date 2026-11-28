@@ -1,0 +1,45 @@
+
+Welcome to Virtual PC Simulator, version 0.8.3
+Dedicated to Daling.
+Build time: Sep  9 2023 11:22:25
+Copyright (c) 2007-2015, Paul Meng (mirnshi@gmail.com)
+All rights reserved.
+
+VPCS is free software, distributed under the terms of the "BSD" licence.
+Source code and license can be found at vpcs.sf.net.
+For more information, please visit wiki.freecode.com.cn.
+
+Press '?' to get help.
+
+Executing the startup file
+
+
+PC7> 
+PC7> show ip
+
+NAME        : PC7[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:06
+LPORT       : 10092
+RHOST:PORT  : 127.0.0.1:10093
+MTU         : 1500
+
+PC7> ip dhcp
+DDORA IP 172.25.156.2/23 GW 172.25.156.1
+
+PC7> show ip
+
+NAME        : PC7[1]
+IP/MASK     : 172.25.156.2/23
+GATEWAY     : 172.25.156.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:06
+LPORT       : 10092
+RHOST:PORT  : 127.0.0.1:10093
+MTU         : 1500
+
+PC7> 

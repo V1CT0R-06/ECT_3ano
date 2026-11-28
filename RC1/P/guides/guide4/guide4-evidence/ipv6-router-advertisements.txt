@@ -1,0 +1,529 @@
+Frame 7: Packet, 150 bytes on wire (1200 bits), 150 bytes captured (1200 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Nov 10, 2026 11:48:45.335081000 WET
+    UTC Arrival Time: Nov 10, 2026 11:48:45.335081000 UTC
+    Epoch Arrival Time: 1794311325.335081000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 148.000 microseconds]
+    [Time since reference or first frame: 59.468000 milliseconds]
+    Frame Number: 7
+    Frame Length: 150 bytes (1200 bits)
+    Capture Length: 150 bytes (1200 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ipv6:icmpv6]
+    Character encoding: ASCII (0)
+Ethernet II, Src: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08), Dst: IPv6mcast_01 (33:33:00:00:00:01)
+    Destination: IPv6mcast_01 (33:33:00:00:00:01)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...1 .... .... .... .... = IG bit: Group address (multicast/broadcast)
+    Source: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv6 (0x86dd)
+    [Stream index: 1]
+Internet Protocol Version 6, Src: fe80::c803:d2ff:fe0b:8, Dst: ff02::1
+    0110 .... = Version: 6
+    .... 1110 0000 .... .... .... .... .... = Traffic Class: 0xe0 (DSCP: CS7, ECN: Not-ECT)
+        .... 1110 00.. .... .... .... .... .... = Differentiated Services Codepoint: Class Selector 7 (56)
+        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+    Payload Length: 96
+    Next Header: ICMPv6 (58)
+    Hop Limit: 255
+    Source Address: fe80::c803:d2ff:fe0b:8
+        [Address Space: Link-Local Unicast]
+        [Special-Purpose Allocation: Link-Local Unicast]
+            [Source: True]
+            [Destination: True]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: True]
+    Destination Address: ff02::1
+        [Address Space: Multicast]
+        [.... .... 0000 .... = Multicast Flags: 0x0]
+            .... .... 0... .... = Reserved: 0
+            .... .... .0.. .... = Rendezvous Point (RP): False
+            .... .... ..0. .... = Network Prefix: False
+            .... .... ...0 .... = Transient: False
+        [.... .... .... 0010 = Multicast Scope: Link-Local scope (0x2)]
+    [Stream index: 1]
+Internet Control Message Protocol v6
+    Type: Router Advertisement (134)
+    Code: 0
+    Checksum: 0xee2e [correct]
+    [Checksum Status: Good]
+    Cur hop limit: 64
+    Flags: 0x00, Prf (Default Router Preference): Medium
+        0... .... = Managed address configuration: Not set
+        .0.. .... = Other configuration: Not set
+        ..0. .... = Home Agent: Not set
+        ...0 0... = Prf (Default Router Preference): Medium (0)
+        .... .0.. = ND Proxy: Not set
+        .... ..0. = SNAC Router: Not set
+        .... ...0 = Reserved: 0
+    Router lifetime (s): 1800
+    Reachable time (ms): 0
+    Retrans timer (ms): 0
+    ICMPv6 Option (Source link-layer address : ca:03:d2:0b:00:08)
+        Type: Source link-layer address (1)
+        Length: 1 (8 bytes)
+        Link-layer address: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+    ICMPv6 Option (MTU : 1500)
+        Type: MTU (5)
+        Length: 1 (8 bytes)
+        Reserved
+        MTU: 1500
+    ICMPv6 Option (Prefix information : 2001:5755:1:1::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:1::
+    ICMPv6 Option (Prefix information : 2001:5755:1:2::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:2::
+
+Frame 19: Packet, 150 bytes on wire (1200 bits), 150 bytes captured (1200 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Nov 10, 2026 11:48:48.247578000 WET
+    UTC Arrival Time: Nov 10, 2026 11:48:48.247578000 UTC
+    Epoch Arrival Time: 1794311328.247578000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 72.415000 milliseconds]
+    [Time delta from previous displayed frame: 2.912497000 seconds]
+    [Time since reference or first frame: 2.971965000 seconds]
+    Frame Number: 19
+    Frame Length: 150 bytes (1200 bits)
+    Capture Length: 150 bytes (1200 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ipv6:icmpv6]
+    Character encoding: ASCII (0)
+Ethernet II, Src: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08), Dst: IPv6mcast_01 (33:33:00:00:00:01)
+    Destination: IPv6mcast_01 (33:33:00:00:00:01)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...1 .... .... .... .... = IG bit: Group address (multicast/broadcast)
+    Source: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv6 (0x86dd)
+    [Stream index: 1]
+Internet Protocol Version 6, Src: fe80::c803:d2ff:fe0b:8, Dst: ff02::1
+    0110 .... = Version: 6
+    .... 1110 0000 .... .... .... .... .... = Traffic Class: 0xe0 (DSCP: CS7, ECN: Not-ECT)
+        .... 1110 00.. .... .... .... .... .... = Differentiated Services Codepoint: Class Selector 7 (56)
+        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+    Payload Length: 96
+    Next Header: ICMPv6 (58)
+    Hop Limit: 255
+    Source Address: fe80::c803:d2ff:fe0b:8
+        [Address Space: Link-Local Unicast]
+        [Special-Purpose Allocation: Link-Local Unicast]
+            [Source: True]
+            [Destination: True]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: True]
+    Destination Address: ff02::1
+        [Address Space: Multicast]
+        [.... .... 0000 .... = Multicast Flags: 0x0]
+            .... .... 0... .... = Reserved: 0
+            .... .... .0.. .... = Rendezvous Point (RP): False
+            .... .... ..0. .... = Network Prefix: False
+            .... .... ...0 .... = Transient: False
+        [.... .... .... 0010 = Multicast Scope: Link-Local scope (0x2)]
+    [Stream index: 1]
+Internet Control Message Protocol v6
+    Type: Router Advertisement (134)
+    Code: 0
+    Checksum: 0xee2e [correct]
+    [Checksum Status: Good]
+    Cur hop limit: 64
+    Flags: 0x00, Prf (Default Router Preference): Medium
+        0... .... = Managed address configuration: Not set
+        .0.. .... = Other configuration: Not set
+        ..0. .... = Home Agent: Not set
+        ...0 0... = Prf (Default Router Preference): Medium (0)
+        .... .0.. = ND Proxy: Not set
+        .... ..0. = SNAC Router: Not set
+        .... ...0 = Reserved: 0
+    Router lifetime (s): 1800
+    Reachable time (ms): 0
+    Retrans timer (ms): 0
+    ICMPv6 Option (Source link-layer address : ca:03:d2:0b:00:08)
+        Type: Source link-layer address (1)
+        Length: 1 (8 bytes)
+        Link-layer address: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+    ICMPv6 Option (MTU : 1500)
+        Type: MTU (5)
+        Length: 1 (8 bytes)
+        Reserved
+        MTU: 1500
+    ICMPv6 Option (Prefix information : 2001:5755:1:1::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:1::
+    ICMPv6 Option (Prefix information : 2001:5755:1:2::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:2::
+
+Frame 41: Packet, 150 bytes on wire (1200 bits), 150 bytes captured (1200 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Nov 10, 2026 11:48:55.656355000 WET
+    UTC Arrival Time: Nov 10, 2026 11:48:55.656355000 UTC
+    Epoch Arrival Time: 1794311335.656355000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 4.599000 milliseconds]
+    [Time delta from previous displayed frame: 7.408777000 seconds]
+    [Time since reference or first frame: 10.380742000 seconds]
+    Frame Number: 41
+    Frame Length: 150 bytes (1200 bits)
+    Capture Length: 150 bytes (1200 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ipv6:icmpv6]
+    Character encoding: ASCII (0)
+Ethernet II, Src: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08), Dst: IPv6mcast_01 (33:33:00:00:00:01)
+    Destination: IPv6mcast_01 (33:33:00:00:00:01)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...1 .... .... .... .... = IG bit: Group address (multicast/broadcast)
+    Source: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv6 (0x86dd)
+    [Stream index: 1]
+Internet Protocol Version 6, Src: fe80::c803:d2ff:fe0b:8, Dst: ff02::1
+    0110 .... = Version: 6
+    .... 1110 0000 .... .... .... .... .... = Traffic Class: 0xe0 (DSCP: CS7, ECN: Not-ECT)
+        .... 1110 00.. .... .... .... .... .... = Differentiated Services Codepoint: Class Selector 7 (56)
+        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+    Payload Length: 96
+    Next Header: ICMPv6 (58)
+    Hop Limit: 255
+    Source Address: fe80::c803:d2ff:fe0b:8
+        [Address Space: Link-Local Unicast]
+        [Special-Purpose Allocation: Link-Local Unicast]
+            [Source: True]
+            [Destination: True]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: True]
+    Destination Address: ff02::1
+        [Address Space: Multicast]
+        [.... .... 0000 .... = Multicast Flags: 0x0]
+            .... .... 0... .... = Reserved: 0
+            .... .... .0.. .... = Rendezvous Point (RP): False
+            .... .... ..0. .... = Network Prefix: False
+            .... .... ...0 .... = Transient: False
+        [.... .... .... 0010 = Multicast Scope: Link-Local scope (0x2)]
+    [Stream index: 1]
+Internet Control Message Protocol v6
+    Type: Router Advertisement (134)
+    Code: 0
+    Checksum: 0xee2e [correct]
+    [Checksum Status: Good]
+    Cur hop limit: 64
+    Flags: 0x00, Prf (Default Router Preference): Medium
+        0... .... = Managed address configuration: Not set
+        .0.. .... = Other configuration: Not set
+        ..0. .... = Home Agent: Not set
+        ...0 0... = Prf (Default Router Preference): Medium (0)
+        .... .0.. = ND Proxy: Not set
+        .... ..0. = SNAC Router: Not set
+        .... ...0 = Reserved: 0
+    Router lifetime (s): 1800
+    Reachable time (ms): 0
+    Retrans timer (ms): 0
+    ICMPv6 Option (Source link-layer address : ca:03:d2:0b:00:08)
+        Type: Source link-layer address (1)
+        Length: 1 (8 bytes)
+        Link-layer address: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+    ICMPv6 Option (MTU : 1500)
+        Type: MTU (5)
+        Length: 1 (8 bytes)
+        Reserved
+        MTU: 1500
+    ICMPv6 Option (Prefix information : 2001:5755:1:1::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:1::
+    ICMPv6 Option (Prefix information : 2001:5755:1:2::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:2::
+
+Frame 140: Packet, 150 bytes on wire (1200 bits), 150 bytes captured (1200 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Nov 10, 2026 11:48:58.743943000 WET
+    UTC Arrival Time: Nov 10, 2026 11:48:58.743943000 UTC
+    Epoch Arrival Time: 1794311338.743943000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 121.171000 milliseconds]
+    [Time delta from previous displayed frame: 3.087588000 seconds]
+    [Time since reference or first frame: 13.468330000 seconds]
+    Frame Number: 140
+    Frame Length: 150 bytes (1200 bits)
+    Capture Length: 150 bytes (1200 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ipv6:icmpv6]
+    Character encoding: ASCII (0)
+Ethernet II, Src: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08), Dst: IPv6mcast_01 (33:33:00:00:00:01)
+    Destination: IPv6mcast_01 (33:33:00:00:00:01)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...1 .... .... .... .... = IG bit: Group address (multicast/broadcast)
+    Source: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv6 (0x86dd)
+    [Stream index: 1]
+Internet Protocol Version 6, Src: fe80::c803:d2ff:fe0b:8, Dst: ff02::1
+    0110 .... = Version: 6
+    .... 1110 0000 .... .... .... .... .... = Traffic Class: 0xe0 (DSCP: CS7, ECN: Not-ECT)
+        .... 1110 00.. .... .... .... .... .... = Differentiated Services Codepoint: Class Selector 7 (56)
+        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+    Payload Length: 96
+    Next Header: ICMPv6 (58)
+    Hop Limit: 255
+    Source Address: fe80::c803:d2ff:fe0b:8
+        [Address Space: Link-Local Unicast]
+        [Special-Purpose Allocation: Link-Local Unicast]
+            [Source: True]
+            [Destination: True]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: True]
+    Destination Address: ff02::1
+        [Address Space: Multicast]
+        [.... .... 0000 .... = Multicast Flags: 0x0]
+            .... .... 0... .... = Reserved: 0
+            .... .... .0.. .... = Rendezvous Point (RP): False
+            .... .... ..0. .... = Network Prefix: False
+            .... .... ...0 .... = Transient: False
+        [.... .... .... 0010 = Multicast Scope: Link-Local scope (0x2)]
+    [Stream index: 1]
+Internet Control Message Protocol v6
+    Type: Router Advertisement (134)
+    Code: 0
+    Checksum: 0xee2e [correct]
+    [Checksum Status: Good]
+    Cur hop limit: 64
+    Flags: 0x00, Prf (Default Router Preference): Medium
+        0... .... = Managed address configuration: Not set
+        .0.. .... = Other configuration: Not set
+        ..0. .... = Home Agent: Not set
+        ...0 0... = Prf (Default Router Preference): Medium (0)
+        .... .0.. = ND Proxy: Not set
+        .... ..0. = SNAC Router: Not set
+        .... ...0 = Reserved: 0
+    Router lifetime (s): 1800
+    Reachable time (ms): 0
+    Retrans timer (ms): 0
+    ICMPv6 Option (Source link-layer address : ca:03:d2:0b:00:08)
+        Type: Source link-layer address (1)
+        Length: 1 (8 bytes)
+        Link-layer address: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+    ICMPv6 Option (MTU : 1500)
+        Type: MTU (5)
+        Length: 1 (8 bytes)
+        Reserved
+        MTU: 1500
+    ICMPv6 Option (Prefix information : 2001:5755:1:1::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:1::
+    ICMPv6 Option (Prefix information : 2001:5755:1:2::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:2::
+
+Frame 167: Packet, 150 bytes on wire (1200 bits), 150 bytes captured (1200 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Nov 10, 2026 11:49:07.484828000 WET
+    UTC Arrival Time: Nov 10, 2026 11:49:07.484828000 UTC
+    Epoch Arrival Time: 1794311347.484828000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 1.017000 milliseconds]
+    [Time delta from previous displayed frame: 8.740885000 seconds]
+    [Time since reference or first frame: 22.209215000 seconds]
+    Frame Number: 167
+    Frame Length: 150 bytes (1200 bits)
+    Capture Length: 150 bytes (1200 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ipv6:icmpv6]
+    Character encoding: ASCII (0)
+Ethernet II, Src: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08), Dst: IPv6mcast_01 (33:33:00:00:00:01)
+    Destination: IPv6mcast_01 (33:33:00:00:00:01)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...1 .... .... .... .... = IG bit: Group address (multicast/broadcast)
+    Source: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv6 (0x86dd)
+    [Stream index: 1]
+Internet Protocol Version 6, Src: fe80::c803:d2ff:fe0b:8, Dst: ff02::1
+    0110 .... = Version: 6
+    .... 1110 0000 .... .... .... .... .... = Traffic Class: 0xe0 (DSCP: CS7, ECN: Not-ECT)
+        .... 1110 00.. .... .... .... .... .... = Differentiated Services Codepoint: Class Selector 7 (56)
+        .... .... ..00 .... .... .... .... .... = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+    Payload Length: 96
+    Next Header: ICMPv6 (58)
+    Hop Limit: 255
+    Source Address: fe80::c803:d2ff:fe0b:8
+        [Address Space: Link-Local Unicast]
+        [Special-Purpose Allocation: Link-Local Unicast]
+            [Source: True]
+            [Destination: True]
+            [Forwardable: False]
+            [Globally Reachable: False]
+            [Reserved-by-Protocol: True]
+    Destination Address: ff02::1
+        [Address Space: Multicast]
+        [.... .... 0000 .... = Multicast Flags: 0x0]
+            .... .... 0... .... = Reserved: 0
+            .... .... .0.. .... = Rendezvous Point (RP): False
+            .... .... ..0. .... = Network Prefix: False
+            .... .... ...0 .... = Transient: False
+        [.... .... .... 0010 = Multicast Scope: Link-Local scope (0x2)]
+    [Stream index: 1]
+Internet Control Message Protocol v6
+    Type: Router Advertisement (134)
+    Code: 0
+    Checksum: 0xee2e [correct]
+    [Checksum Status: Good]
+    Cur hop limit: 64
+    Flags: 0x00, Prf (Default Router Preference): Medium
+        0... .... = Managed address configuration: Not set
+        .0.. .... = Other configuration: Not set
+        ..0. .... = Home Agent: Not set
+        ...0 0... = Prf (Default Router Preference): Medium (0)
+        .... .0.. = ND Proxy: Not set
+        .... ..0. = SNAC Router: Not set
+        .... ...0 = Reserved: 0
+    Router lifetime (s): 1800
+    Reachable time (ms): 0
+    Retrans timer (ms): 0
+    ICMPv6 Option (Source link-layer address : ca:03:d2:0b:00:08)
+        Type: Source link-layer address (1)
+        Length: 1 (8 bytes)
+        Link-layer address: ca:03:d2:0b:00:08 (ca:03:d2:0b:00:08)
+    ICMPv6 Option (MTU : 1500)
+        Type: MTU (5)
+        Length: 1 (8 bytes)
+        Reserved
+        MTU: 1500
+    ICMPv6 Option (Prefix information : 2001:5755:1:1::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:1::
+    ICMPv6 Option (Prefix information : 2001:5755:1:2::/64)
+        Type: Prefix information (3)
+        Length: 4 (32 bytes)
+        Prefix Length: 64
+        Flag: 0xc0, On-link Flag (L), Autonomous Address Configuration Flag (A)
+            1... .... = On-link Flag (L): Set
+            .1.. .... = Autonomous Address Configuration Flag (A): Set
+            ..0. .... = Router Address Flag (R): Not set
+            ...0 .... = DHCPv6-PD Preferred Flag (P): Not set
+            .... 0000 = Reserved: 0
+        Valid Lifetime: 2592000 (30 days)
+        Preferred Lifetime: 604800 (7 days)
+        Reserved
+        Prefix: 2001:5755:1:2::
+

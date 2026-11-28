@@ -1,0 +1,296 @@
+Connected to Dynamips VM "R1" (ID 1, type c7200) - Console port
+Press ENTER to get the prompt.
+               : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.131       172.25.159.129   - 172.25.159.158    1
+
+Pool VLAN4 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.3         172.25.159.1     - 172.25.159.62     1
+
+Pool VLAN5 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.3         172.25.158.1     - 172.25.158.126    1
+
+Pool VLAN6 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.131       172.25.158.129   - 172.25.158.254    1
+
+Pool VLAN7 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.67        172.25.159.65    - 172.25.159.126    1
+
+Pool VLAN8 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.195       172.25.159.193   - 172.25.159.222    1
+
+Pool VLAN9 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 6
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.227       172.25.159.225   - 172.25.159.230    1
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+172.25.156.2        0100.5079.6668.06       Nov 11 2026 11:42 AM    Automatic
+172.25.158.2        0100.5079.6668.09       Nov 11 2026 11:43 AM    Automatic
+172.25.158.130      0100.5079.6668.0a       Nov 11 2026 11:43 AM    Automatic
+172.25.159.2        0100.5079.6668.08       Nov 11 2026 11:43 AM    Automatic
+172.25.159.66       0100.5079.6668.0b       Nov 11 2026 11:44 AM    Automatic
+172.25.159.130      0100.5079.6668.07       Nov 11 2026 11:43 AM    Automatic
+172.25.159.194      0100.5079.6668.0c       Nov 11 2026 11:44 AM    Automatic
+172.25.159.226      0100.5079.6668.0d       Nov 11 2026 11:44 AM    Automatic
+R1#show ip dhcp server statistics
+Memory usage         114662
+Address pools        9
+Database agents      0
+Automatic bindings   8
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         22
+DHCPREQUEST          12
+DHCPDECLINE          0
+DHCPRELEASE          2
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            12
+DHCPACK              12
+DHCPNAK              0
+R1#write memory
+Warning: Attempting to overwrite an NVRAM configuration previously written
+by a different version of the system image.
+Overwrite the previous NVRAM configuration?[confirm]
+Building configuration...
+[OK]
+R1#terminal length 0
+R1#terminal width 200
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#service dhcp
+R1(config)#ip dhcp excluded-address 192.168.2.1
+R1(config)#ip dhcp excluded-address 192.168.2.22
+R1(config)#ip dhcp excluded-address 192.168.2.254
+R1(config)#ip dhcp excluded-address 192.168.3.1
+R1(config)#ip dhcp excluded-address 192.168.3.33
+R1(config)#ip dhcp excluded-address 192.168.3.254
+R1(config)#ip dhcp pool LAN2
+R1(dhcp-config)#network 192.168.2.0 255.255.255.0
+R1(dhcp-config)#default-router 192.168.2.254
+R1(dhcp-config)#exit
+R1(config)#ip dhcp pool LAN3
+R1(dhcp-config)#network 192.168.3.0 255.255.255.0
+R1(dhcp-config)#default-router 192.168.3.1
+R1(dhcp-config)#exit
+R1(config)#end
+R1#
+*Nov 10 11:47:59.907: %SYS-5-CONFIG_I: Configured from console by console
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+172.25.156.2        0100.5079.6668.06       Nov 11 2026 11:42 AM    Automatic
+172.25.158.2        0100.5079.6668.09       Nov 11 2026 11:43 AM    Automatic
+172.25.158.130      0100.5079.6668.0a       Nov 11 2026 11:43 AM    Automatic
+172.25.159.2        0100.5079.6668.08       Nov 11 2026 11:43 AM    Automatic
+172.25.159.66       0100.5079.6668.0b       Nov 11 2026 11:44 AM    Automatic
+172.25.159.130      0100.5079.6668.07       Nov 11 2026 11:43 AM    Automatic
+172.25.159.194      0100.5079.6668.0c       Nov 11 2026 11:44 AM    Automatic
+172.25.159.226      0100.5079.6668.0d       Nov 11 2026 11:44 AM    Automatic
+192.168.3.2         0100.5079.6668.02       Nov 11 2026 11:48 AM    Automatic
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+172.25.156.2        0100.5079.6668.06       Nov 11 2026 11:42 AM    Automatic
+172.25.158.2        0100.5079.6668.09       Nov 11 2026 11:43 AM    Automatic
+172.25.158.130      0100.5079.6668.0a       Nov 11 2026 11:43 AM    Automatic
+172.25.159.2        0100.5079.6668.08       Nov 11 2026 11:43 AM    Automatic
+172.25.159.66       0100.5079.6668.0b       Nov 11 2026 11:44 AM    Automatic
+172.25.159.130      0100.5079.6668.07       Nov 11 2026 11:43 AM    Automatic
+172.25.159.194      0100.5079.6668.0c       Nov 11 2026 11:44 AM    Automatic
+172.25.159.226      0100.5079.6668.0d       Nov 11 2026 11:44 AM    Automatic
+192.168.2.2         0100.5079.6668.03       Nov 11 2026 11:48 AM    Automatic
+R1#show ip dhcp pool
+
+Pool 1 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.1.103        192.168.1.1      - 192.168.1.254     0
+
+Pool VLAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 510
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.156.3         172.25.156.1     - 172.25.157.254    1
+
+Pool VLAN3 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.131       172.25.159.129   - 172.25.159.158    1
+
+Pool VLAN4 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.3         172.25.159.1     - 172.25.159.62     1
+
+Pool VLAN5 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.3         172.25.158.1     - 172.25.158.126    1
+
+Pool VLAN6 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.131       172.25.158.129   - 172.25.158.254    1
+
+Pool VLAN7 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.67        172.25.159.65    - 172.25.159.126    1
+
+Pool VLAN8 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.195       172.25.159.193   - 172.25.159.222    1
+
+Pool VLAN9 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 6
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.227       172.25.159.225   - 172.25.159.230    1
+
+Pool LAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.2.3          192.168.2.1      - 192.168.2.254     0
+
+Pool LAN3 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.3.3          192.168.3.1      - 192.168.3.254     0
+R1#show ip dhcp server statistics
+Memory usage         133110
+Address pools        11
+Database agents      0
+Automatic bindings   8
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         26
+DHCPREQUEST          14
+DHCPDECLINE          0
+DHCPRELEASE          4
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            14
+DHCPACK              14
+DHCPNAK              0
+R1#write memory
+Building configuration...
+[OK]
+R1#

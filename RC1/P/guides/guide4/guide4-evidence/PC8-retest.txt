@@ -1,0 +1,10 @@
+
+PC8> ping 172.25.159.129 -c 5
+
+84 bytes from 172.25.159.129 icmp_seq=1 ttl=255 time=93.162 ms
+84 bytes from 172.25.159.129 icmp_seq=2 ttl=255 time=8.647 ms
+84 bytes from 172.25.159.129 icmp_seq=3 ttl=255 time=91.738 ms
+84 bytes from 172.25.159.129 icmp_seq=4 ttl=255 time=9.857 ms
+84 bytes from 172.25.159.129 icmp_seq=5 ttl=255 time=3.737 ms
+
+PC8> 

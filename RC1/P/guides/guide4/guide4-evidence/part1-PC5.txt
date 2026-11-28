@@ -1,0 +1,14 @@
+
+PC5> ping 192.168.1.100 -c 3
+
+No gateway found
+
+PC5> ping 192.168.102.158 -c 5
+
+84 bytes from 192.168.102.158 icmp_seq=1 ttl=61 time=68.479 ms
+84 bytes from 192.168.102.158 icmp_seq=2 ttl=61 time=58.963 ms
+84 bytes from 192.168.102.158 icmp_seq=3 ttl=61 time=51.514 ms
+84 bytes from 192.168.102.158 icmp_seq=4 ttl=61 time=41.860 ms
+84 bytes from 192.168.102.158 icmp_seq=5 ttl=61 time=72.819 ms
+
+PC5> 

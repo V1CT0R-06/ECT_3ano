@@ -1,0 +1,17 @@
+
+PC6> show ip
+
+NAME        : PC6[1]
+IP/MASK     : 192.168.102.3/23
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:05
+LPORT       : 10046
+RHOST:PORT  : 127.0.0.1:10047
+MTU         : 1500
+
+PC6> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC6> 

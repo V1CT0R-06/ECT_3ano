@@ -1,0 +1,240 @@
+Connected to Dynamips VM "ESW1" (ID 4, type c3725) - Console port
+Press ENTER to get the prompt.
+Mar  1 00:00:09.303: %LINK-3-UPDOWN: Interface FastEthernet1/11, changed state to down
+*Mar  1 00:00:09.307: %LINK-3-UPDOWN: Interface FastEthernet1/12, changed state to down
+*Mar  1 00:00:09.307: %LINK-3-UPDOWN: Interface FastEthernet1/13, changed state to down
+*Mar  1 00:00:09.311: %LINK-3-UPDOWN: Interface FastEthernet1/14, changed state to down
+*Mar  1 00:00:09.311: %LINK-3-UPDOWN: Interface FastEthernet1/15, changed state to down
+*Mar  1 00:00:09.311: %LINEPROTO-5-UPDOWN: Line protocol on Interface IPv6-mpls, changed state to up
+*Mar  1 00:00:10.371: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to down
+*Mar  1 00:00:10.371: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to down
+*Mar  1 00:00:10.371: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/2, changed state to down
+*Mar  1 00:00:10.371: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/3, changed state to down
+*Mar  1 00:00:10.375: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/4, changed state to down
+*Mar  1 00:00:10.375: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/5, changed state to down
+*Mar  1 00:00:10.375: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/6, changed state to down
+*Mar  1 00:00:10.379: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/7, changed state to down
+*Mar  1 00:00:10.379: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/8, changed state to down
+*Mar  1 00:00:10.379: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/9, changed state to down
+*Mar  1 00:00:11.595: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, 3700 Software (C3725-ADVENTERPRISEK9-M), Version 12.4(25d), RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2010 by Cisco Systems, Inc.
+Compiled Wed 18-Aug-10 07:55 by prod_rel_team
+*Mar  1 00:00:11.635: %SNMP-5-COLDSTART: SNMP agent on host ESW1 is undergoing a cold start
+*Mar  1 00:00:11.675: %PCMCIAFS-5-DIBERR: PCMCIA disk 0 is formatted from a different router or PC. A format in this router is required before an image can be booted from this device
+*Mar  1 00:00:11.711: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to down
+*Mar  1 00:00:11.715: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to down
+*Mar  1 00:00:12.851: %LINK-5-CHANGED: Interface Vlan1, changed state to administratively down
+*Mar  1 00:00:13.011: %LINK-3-UPDOWN: Interface FastEthernet1/15, changed state to up
+*Mar  1 00:00:13.019: %LINK-3-UPDOWN: Interface FastEthernet1/14, changed state to up
+*Mar  1 00:00:13.023: %LINK-3-UPDOWN: Interface FastEthernet1/13, changed state to up
+*Mar  1 00:00:13.031: %LINK-3-UPDOWN: Interface FastEthernet1/12, changed state to up
+*Mar  1 00:00:13.035: %LINK-3-UPDOWN: Interface FastEthernet1/11, changed state to up
+*Mar  1 00:00:13.035: %LINK-3-UPDOWN: Interface FastEthernet1/10, changed state to up
+*Mar  1 00:00:13.039: %LINK-3-UPDOWN: Interface FastEthernet1/9, changed state to up
+*Mar  1 00:00:13.039: %LINK-3-UPDOWN: Interface FastEthernet1/8, changed state to up
+*Mar  1 00:00:13.039: %LINK-3-UPDOWN: Interface FastEthernet1/7, changed state to up
+*Mar  1 00:00:13.043: %LINK-3-UPDOWN: Interface FastEthernet1/6, changed state to up
+*Mar  1 00:00:13.043: %LINK-3-UPDOWN: Interface FastEthernet1/5, changed state to up
+*Mar  1 00:00:13.047: %LINK-3-UPDOWN: Interface FastEthernet1/4, changed state to up
+*Mar  1 00:00:13.047: %LINK-3-UPDOWN: Interface FastEthernet1/3, changed state to up
+*Mar  1 00:00:13.851: %LINEPROTO-5-UPDOWN: Line protocol on Interface Vlan1, changed state to down
+*Mar  1 00:00:14.047: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/2, changed state to up
+*Mar  1 00:00:14.051: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to up
+*Mar  1 00:00:14.051: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+
+***************************************************************
+This is a normal Router with a SW module inside (NM-16ESW)
+It has been preconfigured with hard coded speed and duplex
+
+To create vlans use the command "vlan database" from exec mode
+After creating all desired vlans use "exit" to apply the config
+
+To view existing vlans use the command "show vlan-switch brief"
+
+Warning: You are using an old IOS image for this router.
+Please update the IOS to enable the "macro" command!
+***************************************************************
+
+
+ESW1#terminal length 0
+ESW1#terminal width 200
+ESW1#vlan database
+ESW1(vlan)#vlan 2
+VLAN 2 added:
+    Name: VLAN0002
+ESW1(vlan)#vlan 3
+VLAN 3 added:
+    Name: VLAN0003
+ESW1(vlan)#vlan 4
+VLAN 4 added:
+    Name: VLAN0004
+ESW1(vlan)#vlan 5
+VLAN 5 added:
+    Name: VLAN0005
+ESW1(vlan)#vlan 6
+VLAN 6 added:
+    Name: VLAN0006
+ESW1(vlan)#vlan 7
+VLAN 7 added:
+    Name: VLAN0007
+ESW1(vlan)#exit
+APPLY completed.
+Exiting....
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#ip routing
+ESW1(config)#service dhcp
+ESW1(config)#interface Vlan2
+ESW1(config-if)#ip address 172.25.156.1 255.255.254.0
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan3
+ESW1(config-if)#ip address 172.25.159.129 255.255.255.224
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan4
+ESW1(config-if)#ip address 172.25.159.1 255.255.255.192
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan5
+ESW1(config-if)#ip address 172.25.158.1 255.255.255.128
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan6
+ESW1(config-if)#ip address 172.25.158.129 255.255.255.128
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan7
+ESW1(config-if)#ip address 172.25.159.65 255.255.255.192
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface FastEthernet1/0
+ESW1(config-if)#switchport trunk encapsulation dot1q
+ESW1(config-if)#switchport mode trunk
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface FastEthernet1/1
+ESW1(config-if)#switchport trunk encapsulation dot1q
+ESW1(config-if)#switchport mode trunk
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface FastEthernet1/2
+ESW1(config-if)#switchport trunk encapsulation dot1q
+ESW1(config-if)#switchport mode trunk
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#end
+ESW1#
+*Mar  1 00:00:40.147: %DTP-5-TRUNKPORTON: Port Fa1/0 has become dot1q trunk
+*Mar  1 00:00:40.927: %SYS-5-CONFIG_I: Configured from console by console
+*Mar  1 00:00:40.935: %DTP-5-TRUNKPORTON: Port Fa1/1-2 has become dot1q trunk
+ESW1#show vlan-switch brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/3, Fa1/4, Fa1/5, Fa1/6, Fa1/7, Fa1/8, Fa1/9, Fa1/10, Fa1/11, Fa1/12, Fa1/13, Fa1/14, Fa1/15
+2    VLAN0002                         active    
+3    VLAN0003                         active    
+4    VLAN0004                         active    
+5    VLAN0005                         active    
+6    VLAN0006                         active    
+7    VLAN0007                         active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+ESW1#show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa1/0     on           802.1q         trunking      1
+Fa1/1     on           802.1q         trunking      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     none
+Fa1/1     none
+Fa1/2     none
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#interface FastEthernet0/0
+ESW1(config-if)#ip address 172.25.159.234 255.255.255.252
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#interface FastEthernet0/1
+ESW1(config-if)#ip address 172.25.159.238 255.255.255.252
+ESW1(config-if)#no shutdown
+ESW1(config-if)#exit
+ESW1(config)#end
+ESW1#
+*Mar  1 00:00:50.515: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#ping 172.25.159.233 repeat 5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.233, timeout is 2 seconds:
+
+*Mar  1 00:00:51.683: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Mar  1 00:00:52.243: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+*Mar  1 00:00:52.819: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up.
+*Mar  1 00:00:53.243: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up.!!!
+Success rate is 60 percent (3/5), round-trip min/avg/max = 88/89/92 ms
+ESW1#ping 172.25.159.237 repeat 5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.237, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 60/67/88 ms
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#ip route 0.0.0.0 0.0.0.0 172.25.159.237
+ESW1(config)#end
+ESW1#show ip route
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is 172.25.159.237 to network 0.0.0.0
+
+     172.25.0.0/30 is subnetted, 2 subnets
+C       172.25.159.232 is directly connected, FastEthernet0/0
+C       172.25.159.236 is directly connected, FastEthernet0/1
+S*   0.0.0.0/0 [1/0] via 172.25.159.237
+ESW1#
+*Mar  1 00:01:01.191: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#interface Vlan2
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan3
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan4
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan5
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan6
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#interface Vlan7
+ESW1(config-if)#ip helper-address 192.168.3.1
+ESW1(config-if)#exit
+ESW1(config)#end
+ESW1#

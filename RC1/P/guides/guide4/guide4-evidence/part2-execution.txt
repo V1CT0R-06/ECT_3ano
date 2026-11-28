@@ -1,0 +1,297 @@
+{'capture_compute_id': 'local', 'capture_file_name': '2-dhcp-13edc2f2-0212-46d1-a7bf-add988315f60.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/2-dhcp-13edc2f2-0212-46d1-a7bf-add988315f60.pcap', 'capturing': True, 'filters': {}, 'link_id': '13edc2f2-0212-46d1-a7bf-add988315f60', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'g0/0', 'x': 39, 'y': 60}, 'node_id': '3b966c11-c8d4-4d41-962a-55fce326995a', 'port_number': 0}, {'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e1', 'x': 45, 'y': -27}, 'node_id': 'bcc7da65-a38a-490f-be86-6c937090b24e', 'port_number': 1}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+R1 show ip dhcp pool 
+show ip dhcp pool
+
+Pool 1 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.1.1          192.168.1.1      - 192.168.1.254     0
+R1#
+R1 show ip dhcp server statistics 
+show ip dhcp server statistics
+Memory usage         23302
+Address pools        1
+Database agents      0
+Automatic bindings   0
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         0
+DHCPREQUEST          0
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            0
+DHCPACK              0
+DHCPNAK              0
+R1#
+R1 show ip dhcp binding 
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+R1#
+PC1 ip dhcp 
+ip dhcp
+DDORA IP 192.168.1.101/24 GW 192.168.1.1
+
+PC1> 
+PC1 show ip 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.101/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+DHCP SERVER : 192.168.1.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 10036
+RHOST:PORT  : 127.0.0.1:10037
+MTU         : 1500
+
+PC1> 
+R1 show ip dhcp binding 
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+192.168.1.101       0100.5079.6668.00       Nov 11 2026 11:39 AM    Automatic
+R1#
+R1 show ip dhcp server statistics 
+show ip dhcp server statistics
+Memory usage         31753
+Address pools        1
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         2
+DHCPREQUEST          1
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            1
+DHCPACK              1
+DHCPNAK              0
+R1#
+PC1 ip dhcp -r 
+ip dhcp -r
+DORA IP 192.168.1.101/24 GW 192.168.1.1
+
+PC1> 
+PC1 show ip 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.101/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+DHCP SERVER : 192.168.1.1
+DHCP LEASE  : 86399, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 10036
+RHOST:PORT  : 127.0.0.1:10037
+MTU         : 1500
+
+PC1> 
+R1 show ip dhcp binding 
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+192.168.1.101       0100.5079.6668.00       Nov 11 2026 11:39 AM    Automatic
+R1#
+R1 show ip dhcp server statistics 
+show ip dhcp server statistics
+Memory usage         31753
+Address pools        1
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         3
+DHCPREQUEST          2
+DHCPDECLINE          0
+DHCPRELEASE          0
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            2
+DHCPACK              2
+DHCPNAK              0
+R1#
+PC1 ip dhcp -x 
+ip dhcp -x
+
+PC1> 
+PC1 show ip 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 
+DHCP SERVER : 192.168.1.1
+DHCP LEASE  : 86399, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 10036
+RHOST:PORT  : 127.0.0.1:10037
+MTU         : 1500
+
+PC1> 
+R1 show ip dhcp binding 
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+R1#
+R1 show ip dhcp server statistics 
+show ip dhcp server statistics
+Memory usage         31494
+Address pools        1
+Database agents      0
+Automatic bindings   0
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         3
+DHCPREQUEST          2
+DHCPDECLINE          0
+DHCPRELEASE          1
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            2
+DHCPACK              2
+DHCPNAK              0
+R1#
+PC1 ip dhcp 
+ip dhcp
+DDORA IP 192.168.1.102/24 GW 192.168.1.1
+
+PC1> 
+PC1 show ip 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.102/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+DHCP SERVER : 192.168.1.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 10036
+RHOST:PORT  : 127.0.0.1:10037
+MTU         : 1500
+
+PC1> 
+R1 show ip dhcp binding 
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+192.168.1.102       0100.5079.6668.00       Nov 11 2026 11:39 AM    Automatic
+R1#
+R1 show ip dhcp server statistics 
+show ip dhcp server statistics
+Memory usage         39945
+Address pools        1
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         5
+DHCPREQUEST          3
+DHCPDECLINE          0
+DHCPRELEASE          1
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            3
+DHCPACK              3
+DHCPNAK              0
+R1#
+PC1 ping 192.168.102.2 -c 5 
+ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=88.040 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=40.818 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=71.911 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=56.579 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=48.787 ms
+
+PC1> 
+PC1 ip dhcp -x 
+ip dhcp -x
+
+PC1> 
+PC1 ip 192.168.1.100/24 192.168.1.1 
+ip 192.168.1.100/24 192.168.1.1
+Checking for duplicate address...
+PC1 : 192.168.1.100 255.255.255.0 gateway 192.168.1.1
+
+PC1> 
+PC1 show ip 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.100/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+DHCP SERVER : 192.168.1.1
+DHCP LEASE  : 86390, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 10036
+RHOST:PORT  : 127.0.0.1:10037
+MTU         : 1500
+
+PC1> 
+PC1 save 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC1> 

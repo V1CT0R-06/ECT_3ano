@@ -1,0 +1,588 @@
+Connected to Dynamips VM "ESW1" (ID 4, type c3725) - Console port
+Press ENTER to get the prompt.
+      172.25.159.0/26 is directly connected, Vlan4
+C       172.25.158.0/25 is directly connected, Vlan5
+C       172.25.159.64/26 is directly connected, Vlan7
+C       172.25.159.128/27 is directly connected, Vlan3
+C       172.25.158.128/25 is directly connected, Vlan6
+C       172.25.159.232/30 is directly connected, FastEthernet0/0
+C       172.25.159.236/30 is directly connected, FastEthernet0/1
+S*   0.0.0.0/0 [1/0] via 172.25.159.237
+ESW1#show vlan-switch brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/3, Fa1/4, Fa1/5, Fa1/6, Fa1/7, Fa1/8, Fa1/9, Fa1/10, Fa1/11, Fa1/12, Fa1/13, Fa1/14, Fa1/15
+2    VLAN0002                         active    
+3    VLAN0003                         active    
+4    VLAN0004                         active    
+5    VLAN0005                         active    
+6    VLAN0006                         active    
+7    VLAN0007                         active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+ESW1#show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa1/0     on           802.1q         trunking      1
+Fa1/1     on           802.1q         trunking      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+ESW1#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            172.25.159.234  YES manual up                    up      
+FastEthernet0/1            172.25.159.238  YES manual up                    up      
+FastEthernet1/0            unassigned      YES unset  up                    up      
+FastEthernet1/1            unassigned      YES unset  up                    up      
+FastEthernet1/2            unassigned      YES unset  up                    up      
+FastEthernet1/3            unassigned      YES unset  up                    down    
+FastEthernet1/4            unassigned      YES unset  up                    down    
+FastEthernet1/5            unassigned      YES unset  up                    down    
+FastEthernet1/6            unassigned      YES unset  up                    down    
+FastEthernet1/7            unassigned      YES unset  up                    down    
+FastEthernet1/8            unassigned      YES unset  up                    down    
+FastEthernet1/9            unassigned      YES unset  up                    down    
+FastEthernet1/10           unassigned      YES unset  up                    down    
+FastEthernet1/11           unassigned      YES unset  up                    down    
+FastEthernet1/12           unassigned      YES unset  up                    down    
+FastEthernet1/13           unassigned      YES unset  up                    down    
+FastEthernet1/14           unassigned      YES unset  up                    down    
+FastEthernet1/15           unassigned      YES unset  up                    down    
+Vlan1                      unassigned      YES NVRAM  administratively down down    
+Vlan2                      172.25.156.1    YES manual up                    up      
+Vlan3                      172.25.159.129  YES manual up                    up      
+Vlan4                      172.25.159.1    YES manual up                    up      
+Vlan5                      172.25.158.1    YES manual up                    up      
+Vlan6                      172.25.158.129  YES manual up                    up      
+Vlan7                      172.25.159.65   YES manual up                    up      
+ESW1#
+ESW1#terminal length 0
+ESW1#terminal width 200
+ESW1#write memory
+Building configuration...
+[OK]
+ESW1#show running-config
+Building configuration...
+
+Current configuration : 3153 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname ESW1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+ip auth-proxy max-nodata-conns 3
+ip admission max-nodata-conns 3
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+vtp file nvram:vlan.dat
+
+!
+!
+ip tcp synwait-time 5
+! 
+!
+!
+!
+!
+interface FastEthernet0/0
+ description *** Unused for Layer2 EtherSwitch ***
+ ip address 172.25.159.234 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description *** Unused for Layer2 EtherSwitch ***
+ ip address 172.25.159.238 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ switchport mode trunk
+ duplex full
+ speed 100
+!
+interface FastEthernet1/1
+ switchport mode trunk
+ duplex full
+ speed 100
+!
+interface FastEthernet1/2
+ switchport mode trunk
+ duplex full
+ speed 100
+!
+interface FastEthernet1/3
+ duplex full
+ speed 100
+!
+interface FastEthernet1/4
+ duplex full
+ speed 100
+!
+interface FastEthernet1/5
+ duplex full
+ speed 100
+!
+interface FastEthernet1/6
+ duplex full
+ speed 100
+!
+interface FastEthernet1/7
+ duplex full
+ speed 100
+!
+interface FastEthernet1/8
+ duplex full
+ speed 100
+!
+interface FastEthernet1/9
+ duplex full
+ speed 100
+!
+interface FastEthernet1/10
+ duplex full
+ speed 100
+!
+interface FastEthernet1/11
+ duplex full
+ speed 100
+!
+interface FastEthernet1/12
+ duplex full
+ speed 100
+!
+interface FastEthernet1/13
+ duplex full
+ speed 100
+!
+interface FastEthernet1/14
+ duplex full
+ speed 100
+!
+interface FastEthernet1/15
+ duplex full
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan2
+ ip address 172.25.156.1 255.255.254.0
+ ip helper-address 192.168.3.1
+!
+interface Vlan3
+ ip address 172.25.159.129 255.255.255.224
+ ip helper-address 192.168.3.1
+!
+interface Vlan4
+ ip address 172.25.159.1 255.255.255.192
+ ip helper-address 192.168.3.1
+!
+interface Vlan5
+ ip address 172.25.158.1 255.255.255.128
+ ip helper-address 192.168.3.1
+!
+interface Vlan6
+ ip address 172.25.158.129 255.255.255.128
+ ip helper-address 192.168.3.1
+!
+interface Vlan7
+ ip address 172.25.159.65 255.255.255.192
+ ip helper-address 192.168.3.1
+!
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 172.25.159.237
+!
+!
+no ip http server
+no ip http secure-server
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+banner exec ^C
+
+***************************************************************
+This is a normal Router with a SW module inside (NM-16ESW)
+It has been preconfigured with hard coded speed and duplex
+
+To create vlans use the command "vlan database" from exec mode
+After creating all desired vlans use "exit" to apply the config
+
+To view existing vlans use the command "show vlan-switch brief"
+
+Warning: You are using an old IOS image for this router.
+Please update the IOS to enable the "macro" command!
+***************************************************************
+
+^C
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end
+
+ESW1#show startup-config
+Using 3153 out of 57336 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname ESW1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no aaa new-model
+memory-size iomem 5
+no ip icmp rate-limit unreachable
+ip cef
+!
+!
+!
+!
+no ip domain lookup
+ip auth-proxy max-nodata-conns 3
+ip admission max-nodata-conns 3
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+vtp file nvram:vlan.dat
+
+!
+!
+ip tcp synwait-time 5
+! 
+!
+!
+!
+!
+interface FastEthernet0/0
+ description *** Unused for Layer2 EtherSwitch ***
+ ip address 172.25.159.234 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description *** Unused for Layer2 EtherSwitch ***
+ ip address 172.25.159.238 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ switchport mode trunk
+ duplex full
+ speed 100
+!
+interface FastEthernet1/1
+ switchport mode trunk
+ duplex full
+ speed 100
+!
+interface FastEthernet1/2
+ switchport mode trunk
+ duplex full
+ speed 100
+!
+interface FastEthernet1/3
+ duplex full
+ speed 100
+!
+interface FastEthernet1/4
+ duplex full
+ speed 100
+!
+interface FastEthernet1/5
+ duplex full
+ speed 100
+!
+interface FastEthernet1/6
+ duplex full
+ speed 100
+!
+interface FastEthernet1/7
+ duplex full
+ speed 100
+!
+interface FastEthernet1/8
+ duplex full
+ speed 100
+!
+interface FastEthernet1/9
+ duplex full
+ speed 100
+!
+interface FastEthernet1/10
+ duplex full
+ speed 100
+!
+interface FastEthernet1/11
+ duplex full
+ speed 100
+!
+interface FastEthernet1/12
+ duplex full
+ speed 100
+!
+interface FastEthernet1/13
+ duplex full
+ speed 100
+!
+interface FastEthernet1/14
+ duplex full
+ speed 100
+!
+interface FastEthernet1/15
+ duplex full
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan2
+ ip address 172.25.156.1 255.255.254.0
+ ip helper-address 192.168.3.1
+!
+interface Vlan3
+ ip address 172.25.159.129 255.255.255.224
+ ip helper-address 192.168.3.1
+!
+interface Vlan4
+ ip address 172.25.159.1 255.255.255.192
+ ip helper-address 192.168.3.1
+!
+interface Vlan5
+ ip address 172.25.158.1 255.255.255.128
+ ip helper-address 192.168.3.1
+!
+interface Vlan6
+ ip address 172.25.158.129 255.255.255.128
+ ip helper-address 192.168.3.1
+!
+interface Vlan7
+ ip address 172.25.159.65 255.255.255.192
+ ip helper-address 192.168.3.1
+!
+ip forward-protocol nd
+ip route 0.0.0.0 0.0.0.0 172.25.159.237
+!
+!
+no ip http server
+no ip http secure-server
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+banner exec ^C
+
+***************************************************************
+This is a normal Router with a SW module inside (NM-16ESW)
+It has been preconfigured with hard coded speed and duplex
+
+To create vlans use the command "vlan database" from exec mode
+After creating all desired vlans use "exit" to apply the config
+
+To view existing vlans use the command "show vlan-switch brief"
+
+Warning: You are using an old IOS image for this router.
+Please update the IOS to enable the "macro" command!
+***************************************************************
+
+^C
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ login
+!
+!
+end
+
+ESW1#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            172.25.159.234  YES manual up                    up      
+FastEthernet0/1            172.25.159.238  YES manual up                    up      
+FastEthernet1/0            unassigned      YES unset  up                    up      
+FastEthernet1/1            unassigned      YES unset  up                    up      
+FastEthernet1/2            unassigned      YES unset  up                    up      
+FastEthernet1/3            unassigned      YES unset  up                    down    
+FastEthernet1/4            unassigned      YES unset  up                    down    
+FastEthernet1/5            unassigned      YES unset  up                    down    
+FastEthernet1/6            unassigned      YES unset  up                    down    
+FastEthernet1/7            unassigned      YES unset  up                    down    
+FastEthernet1/8            unassigned      YES unset  up                    down    
+FastEthernet1/9            unassigned      YES unset  up                    down    
+FastEthernet1/10           unassigned      YES unset  up                    down    
+FastEthernet1/11           unassigned      YES unset  up                    down    
+FastEthernet1/12           unassigned      YES unset  up                    down    
+FastEthernet1/13           unassigned      YES unset  up                    down    
+FastEthernet1/14           unassigned      YES unset  up                    down    
+FastEthernet1/15           unassigned      YES unset  up                    down    
+Vlan1                      unassigned      YES NVRAM  administratively down down    
+Vlan2                      172.25.156.1    YES manual up                    up      
+Vlan3                      172.25.159.129  YES manual up                    up      
+Vlan4                      172.25.159.1    YES manual up                    up      
+Vlan5                      172.25.158.1    YES manual up                    up      
+Vlan6                      172.25.158.129  YES manual up                    up      
+Vlan7                      172.25.159.65   YES manual up                    up      
+ESW1#show ip route
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is 172.25.159.237 to network 0.0.0.0
+
+     172.25.0.0/16 is variably subnetted, 8 subnets, 5 masks
+C       172.25.156.0/23 is directly connected, Vlan2
+C       172.25.159.0/26 is directly connected, Vlan4
+C       172.25.158.0/25 is directly connected, Vlan5
+C       172.25.159.64/26 is directly connected, Vlan7
+C       172.25.159.128/27 is directly connected, Vlan3
+C       172.25.158.128/25 is directly connected, Vlan6
+C       172.25.159.232/30 is directly connected, FastEthernet0/0
+C       172.25.159.236/30 is directly connected, FastEthernet0/1
+S*   0.0.0.0/0 [1/0] via 172.25.159.237
+ESW1#show vlan-switch brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/3, Fa1/4, Fa1/5, Fa1/6, Fa1/7, Fa1/8, Fa1/9, Fa1/10, Fa1/11, Fa1/12, Fa1/13, Fa1/14, Fa1/15
+2    VLAN0002                         active    
+3    VLAN0003                         active    
+4    VLAN0004                         active    
+5    VLAN0005                         active    
+6    VLAN0006                         active    
+7    VLAN0007                         active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+ESW1#show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa1/0     on           802.1q         trunking      1
+Fa1/1     on           802.1q         trunking      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+ESW1#

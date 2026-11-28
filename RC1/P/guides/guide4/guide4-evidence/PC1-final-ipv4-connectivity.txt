@@ -1,0 +1,10 @@
+
+PC1> ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=55.727 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=64.802 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=42.875 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=39.538 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=58.822 ms
+
+PC1> 

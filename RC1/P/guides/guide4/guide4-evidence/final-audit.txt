@@ -1,0 +1,701 @@
+PRESERVATION: all original nodes/links and original switch configurations retained; no Cloud; captures stopped.
+R1 write memory
+Building configuration...
+[OK]
+R1#
+R1 running matches startup: True
+R1 show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Ethernet0/0                unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/0         192.168.1.1     YES NVRAM  up                    up      
+FastEthernet1/0            172.25.159.233  YES manual up                    up      
+FastEthernet1/1            unassigned      YES NVRAM  administratively down down    
+FastEthernet2/0            192.168.3.1     YES NVRAM  up                    up      
+FastEthernet2/1            unassigned      YES NVRAM  administratively down down    
+R1#
+R1 show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 192.168.3.254 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.3.254
+      172.25.0.0/16 is variably subnetted, 3 subnets, 3 masks
+S        172.25.156.0/22 [1/0] via 172.25.159.234
+C        172.25.159.232/30 is directly connected, FastEthernet1/0
+L        172.25.159.233/32 is directly connected, FastEthernet1/0
+      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.1.0/24 is directly connected, GigabitEthernet0/0
+L        192.168.1.1/32 is directly connected, GigabitEthernet0/0
+      192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.3.0/24 is directly connected, FastEthernet2/0
+L        192.168.3.1/32 is directly connected, FastEthernet2/0
+R1#
+R1 show ip dhcp pool
+
+Pool 1 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.1.103        192.168.1.1      - 192.168.1.254     0
+
+Pool VLAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 510
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.156.3         172.25.156.1     - 172.25.157.254    1
+
+Pool VLAN3 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.131       172.25.159.129   - 172.25.159.158    1
+
+Pool VLAN4 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.3         172.25.159.1     - 172.25.159.62     1
+
+Pool VLAN5 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.3         172.25.158.1     - 172.25.158.126    1
+
+Pool VLAN6 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.131       172.25.158.129   - 172.25.158.254    1
+
+Pool VLAN7 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.67        172.25.159.65    - 172.25.159.126    1
+
+Pool VLAN8 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.195       172.25.159.193   - 172.25.159.222    1
+
+Pool VLAN9 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 6
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.227       172.25.159.225   - 172.25.159.230    1
+
+Pool LAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.2.3          192.168.2.1      - 192.168.2.254     0
+
+Pool LAN3 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.3.3          192.168.3.1      - 192.168.3.254     0
+R1#
+R1 show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+172.25.156.2        0100.5079.6668.06       Nov 11 2026 11:42 AM    Automatic
+172.25.158.2        0100.5079.6668.09       Nov 11 2026 11:43 AM    Automatic
+172.25.158.130      0100.5079.6668.0a       Nov 11 2026 11:43 AM    Automatic
+172.25.159.2        0100.5079.6668.08       Nov 11 2026 11:43 AM    Automatic
+172.25.159.66       0100.5079.6668.0b       Nov 11 2026 11:44 AM    Automatic
+172.25.159.130      0100.5079.6668.07       Nov 11 2026 11:43 AM    Automatic
+172.25.159.194      0100.5079.6668.0c       Nov 11 2026 11:44 AM    Automatic
+172.25.159.226      0100.5079.6668.0d       Nov 11 2026 11:44 AM    Automatic
+R1#
+R2 write memory
+Building configuration...
+[OK]
+R2#
+R2 running matches startup: True
+R2 show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Ethernet0/0                unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/0         192.168.2.254   YES NVRAM  up                    up      
+FastEthernet1/0            172.25.159.237  YES manual up                    up      
+FastEthernet1/1            unassigned      YES NVRAM  up                    up      
+FastEthernet1/1.8          172.25.159.193  YES manual up                    up      
+FastEthernet1/1.9          172.25.159.225  YES manual up                    up      
+FastEthernet2/0            192.168.3.254   YES NVRAM  up                    up      
+FastEthernet2/1            unassigned      YES NVRAM  administratively down down    
+R2#
+R2 show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 192.168.2.1 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.2.1
+      172.25.0.0/16 is variably subnetted, 7 subnets, 5 masks
+S        172.25.156.0/22 [1/0] via 172.25.159.238
+C        172.25.159.192/27 is directly connected, FastEthernet1/1.8
+L        172.25.159.193/32 is directly connected, FastEthernet1/1.8
+C        172.25.159.224/29 is directly connected, FastEthernet1/1.9
+L        172.25.159.225/32 is directly connected, FastEthernet1/1.9
+C        172.25.159.236/30 is directly connected, FastEthernet1/0
+L        172.25.159.237/32 is directly connected, FastEthernet1/0
+S     192.168.1.0/24 [1/0] via 192.168.3.1
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, GigabitEthernet0/0
+L        192.168.2.254/32 is directly connected, GigabitEthernet0/0
+      192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.3.0/24 is directly connected, FastEthernet2/0
+L        192.168.3.254/32 is directly connected, FastEthernet2/0
+R2#
+R3 write memory
+Building configuration...
+[OK]
+R3#
+R3 running matches startup: True
+R3 show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Ethernet0/0                unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/0         192.168.102.156 YES NVRAM  up                    up      
+FastEthernet1/0            192.168.2.1     YES NVRAM  up                    up      
+FastEthernet1/1            unassigned      YES NVRAM  administratively down down    
+FastEthernet2/0            unassigned      YES NVRAM  administratively down down    
+FastEthernet2/1            unassigned      YES NVRAM  administratively down down    
+NVI0                       192.168.102.156 YES unset  up                    up      
+R3#
+R3 show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is not set
+
+      172.25.0.0/22 is subnetted, 1 subnets
+S        172.25.156.0 [1/0] via 192.168.2.254
+S     192.168.0.0/22 [1/0] via 192.168.2.254
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, FastEthernet1/0
+L        192.168.2.1/32 is directly connected, FastEthernet1/0
+C     192.168.102.0/23 is directly connected, GigabitEthernet0/0
+      192.168.102.0/32 is subnetted, 1 subnets
+L        192.168.102.156 is directly connected, GigabitEthernet0/0
+R3#
+R3 show interfaces GigabitEthernet0/0
+GigabitEthernet0/0 is up, line protocol is up 
+  Hardware is i82543 (Livengood), address is ca03.d20b.0008 (bia ca03.d20b.0008)
+  Internet address is 192.168.102.156/23
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full Duplex, 1Gbps, link type is auto, media type is SX
+  output flow-control is XON, input flow-control is XON
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:57, output 00:00:07, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     344 packets input, 25002 bytes, 0 no buffer
+     Received 193 broadcasts (0 IP multicasts)
+     0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog, 0 multicast, 0 pause input
+     384 packets output, 39009 bytes, 0 underruns
+     0 output errors, 0 collisions, 1 interface resets
+     0 unknown protocol drops
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier, 0 pause output
+     0 output buffer failures, 0 output buffers swapped out
+R3#
+R3 show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+--- 192.168.102.158       192.168.1.100         ---                   ---
+R3#
+R3 show ip nat statistics
+Total active translations: 1 (1 static, 0 dynamic; 0 extended)
+Peak translations: 25, occurred 00:04:39 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 268  Misses: 0
+CEF Translated packets: 268, CEF Punted packets: 20
+Expired translations: 64
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 0
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 0 (0%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#
+R3 show ipv6 interface brief
+Ethernet0/0                [administratively down/down]
+    unassigned
+GigabitEthernet0/0         [up/up]
+    FE80::C803:D2FF:FE0B:8
+    2001:5755:1:1::156
+    2001:5755:1:2:C803:D2FF:FE0B:8
+FastEthernet1/0            [up/up]
+    unassigned
+FastEthernet1/1            [administratively down/down]
+    unassigned
+FastEthernet2/0            [administratively down/down]
+    unassigned
+FastEthernet2/1            [administratively down/down]
+    unassigned
+NVI0                       [up/up]
+    unassigned
+R3#
+R3 show ipv6 route
+IPv6 Routing Table - default - 5 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       D - EIGRP, EX - EIGRP external, NM - NEMO, ND - Neighbor Discovery
+       l - LISP
+       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+C   2001:5755:1:1::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:5755:1:1::156/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:5755:1:2::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:5755:1:2:C803:D2FF:FE0B:8/128 [0/0]
+     via GigabitEthernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+R3#
+R3 show ipv6 neighbors
+IPv6 Address                              Age Link-layer Addr State Interface
+FE80::250:79FF:FE66:6805                    1 0050.7966.6805  STALE Gi0/0
+FE80::250:79FF:FE66:6804                    1 0050.7966.6804  STALE Gi0/0
+
+R3#
+ESW1 write memory
+Building configuration...
+[OK]
+ESW1#
+ESW1 running matches startup: True
+ESW1 show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            172.25.159.234  YES manual up                    up      
+FastEthernet0/1            172.25.159.238  YES manual up                    up      
+FastEthernet1/0            unassigned      YES unset  up                    up      
+FastEthernet1/1            unassigned      YES unset  up                    up      
+FastEthernet1/2            unassigned      YES unset  up                    up      
+FastEthernet1/3            unassigned      YES unset  up                    down    
+FastEthernet1/4            unassigned      YES unset  up                    down    
+FastEthernet1/5            unassigned      YES unset  up                    down    
+FastEthernet1/6            unassigned      YES unset  up                    down    
+FastEthernet1/7            unassigned      YES unset  up                    down    
+FastEthernet1/8            unassigned      YES unset  up                    down    
+FastEthernet1/9            unassigned      YES unset  up                    down    
+FastEthernet1/10           unassigned      YES unset  up                    down    
+FastEthernet1/11           unassigned      YES unset  up                    down    
+FastEthernet1/12           unassigned      YES unset  up                    down    
+FastEthernet1/13           unassigned      YES unset  up                    down    
+FastEthernet1/14           unassigned      YES unset  up                    down    
+FastEthernet1/15           unassigned      YES unset  up                    down    
+Vlan1                      unassigned      YES NVRAM  administratively down down    
+Vlan2                      172.25.156.1    YES manual up                    up      
+Vlan3                      172.25.159.129  YES manual up                    up      
+Vlan4                      172.25.159.1    YES manual up                    up      
+Vlan5                      172.25.158.1    YES manual up                    up      
+Vlan6                      172.25.158.129  YES manual up                    up      
+Vlan7                      172.25.159.65   YES manual up                    up      
+ESW1#
+ESW1 show ip route
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is 172.25.159.237 to network 0.0.0.0
+
+     172.25.0.0/16 is variably subnetted, 8 subnets, 5 masks
+C       172.25.156.0/23 is directly connected, Vlan2
+C       172.25.159.0/26 is directly connected, Vlan4
+C       172.25.158.0/25 is directly connected, Vlan5
+C       172.25.159.64/26 is directly connected, Vlan7
+C       172.25.159.128/27 is directly connected, Vlan3
+C       172.25.158.128/25 is directly connected, Vlan6
+C       172.25.159.232/30 is directly connected, FastEthernet0/0
+C       172.25.159.236/30 is directly connected, FastEthernet0/1
+S*   0.0.0.0/0 [1/0] via 172.25.159.237
+ESW1#
+ESW1 show vlan-switch brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/3, Fa1/4, Fa1/5, Fa1/6, Fa1/7, Fa1/8, Fa1/9, Fa1/10, Fa1/11, Fa1/12, Fa1/13, Fa1/14, Fa1/15
+2    VLAN0002                         active    
+3    VLAN0003                         active    
+4    VLAN0004                         active    
+5    VLAN0005                         active    
+6    VLAN0006                         active    
+7    VLAN0007                         active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+ESW1#
+ESW1 show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa1/0     on           802.1q         trunking      1
+Fa1/1     on           802.1q         trunking      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+ESW1#
+PC1 show ip
+
+NAME        : PC1[1]
+IP/MASK     : 192.168.1.100/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+DHCP SERVER : 192.168.1.1
+DHCP LEASE  : 85752, 86400/43200/75600
+MAC         : 00:50:79:66:68:00
+LPORT       : 10036
+RHOST:PORT  : 127.0.0.1:10037
+MTU         : 1500
+
+PC1> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC1> 
+PC2 show ip
+
+NAME        : PC2[1]
+IP/MASK     : 192.168.1.200/24
+GATEWAY     : 192.168.1.1
+DNS         : 
+MAC         : 00:50:79:66:68:01
+LPORT       : 10038
+RHOST:PORT  : 127.0.0.1:10039
+MTU         : 1500
+
+PC2> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC2> 
+PC3 show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.3.33/24
+GATEWAY     : 192.168.3.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86254, 86400/43200/75600
+MAC         : 00:50:79:66:68:02
+LPORT       : 10040
+RHOST:PORT  : 127.0.0.1:10041
+MTU         : 1500
+
+PC3> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC3> 
+PC4 show ip
+
+NAME        : PC4[1]
+IP/MASK     : 192.168.2.22/24
+GATEWAY     : 192.168.2.254
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86269, 86400/43200/75600
+MAC         : 00:50:79:66:68:03
+LPORT       : 10042
+RHOST:PORT  : 127.0.0.1:10043
+MTU         : 1500
+
+PC4> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC4> 
+PC5 show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.102.2/23
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 10044
+RHOST:PORT  : 127.0.0.1:10045
+MTU         : 1500
+
+PC5> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC5> 
+PC6 show ip
+
+NAME        : PC6[1]
+IP/MASK     : 192.168.102.3/23
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:05
+LPORT       : 10046
+RHOST:PORT  : 127.0.0.1:10047
+MTU         : 1500
+
+PC6> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC6> 
+PC7 show ip
+
+NAME        : PC7[1]
+IP/MASK     : 172.25.156.2/23
+GATEWAY     : 172.25.156.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85937, 86400/43200/75600
+MAC         : 00:50:79:66:68:06
+LPORT       : 10092
+RHOST:PORT  : 127.0.0.1:10093
+MTU         : 1500
+
+PC7> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC7> 
+PC8 show ip
+
+NAME        : PC8[1]
+IP/MASK     : 172.25.159.130/27
+GATEWAY     : 172.25.159.129
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85948, 86400/43200/75600
+MAC         : 00:50:79:66:68:07
+LPORT       : 10094
+RHOST:PORT  : 127.0.0.1:10095
+MTU         : 1500
+
+PC8> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC8> 
+PC9 show ip
+
+NAME        : PC9[1]
+IP/MASK     : 172.25.159.2/26
+GATEWAY     : 172.25.159.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85960, 86400/43200/75600
+MAC         : 00:50:79:66:68:08
+LPORT       : 10096
+RHOST:PORT  : 127.0.0.1:10097
+MTU         : 1500
+
+PC9> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC9> 
+PC10 show ip
+
+NAME        : PC10[1]
+IP/MASK     : 172.25.158.2/25
+GATEWAY     : 172.25.158.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85972, 86400/43200/75600
+MAC         : 00:50:79:66:68:09
+LPORT       : 10098
+RHOST:PORT  : 127.0.0.1:10099
+MTU         : 1500
+
+PC10> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC10> 
+PC11 show ip
+
+NAME        : PC11[1]
+IP/MASK     : 172.25.158.130/25
+GATEWAY     : 172.25.158.129
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85983, 86400/43200/75600
+MAC         : 00:50:79:66:68:0a
+LPORT       : 10100
+RHOST:PORT  : 127.0.0.1:10101
+MTU         : 1500
+
+PC11> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC11> 
+PC12 show ip
+
+NAME        : PC12[1]
+IP/MASK     : 172.25.159.66/26
+GATEWAY     : 172.25.159.65
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85994, 86400/43200/75600
+MAC         : 00:50:79:66:68:0b
+LPORT       : 10102
+RHOST:PORT  : 127.0.0.1:10103
+MTU         : 1500
+
+PC12> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC12> 
+PC13 show ip
+
+NAME        : PC13[1]
+IP/MASK     : 172.25.159.194/27
+GATEWAY     : 172.25.159.193
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86006, 86400/43200/75600
+MAC         : 00:50:79:66:68:0c
+LPORT       : 10104
+RHOST:PORT  : 127.0.0.1:10105
+MTU         : 1500
+
+PC13> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC13> 
+PC14 show ip
+
+NAME        : PC14[1]
+IP/MASK     : 172.25.159.226/29
+GATEWAY     : 172.25.159.225
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86017, 86400/43200/75600
+MAC         : 00:50:79:66:68:0d
+LPORT       : 10106
+RHOST:PORT  : 127.0.0.1:10107
+MTU         : 1500
+
+PC14> 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC14> 
+FINAL SAVE AND PRESERVATION AUDIT PASSED

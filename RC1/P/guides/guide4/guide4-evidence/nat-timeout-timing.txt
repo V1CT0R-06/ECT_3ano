@@ -1,0 +1,80 @@
+1.19 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=187.013 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+5.3 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=86.677 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+9.36 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=30.884 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+13.44 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=53.587 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+17.52 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=36.313 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+21.61 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=49.463 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+25.69 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=29.056 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+29.78 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=36.616 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+33.86 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=58.009 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+37.94 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=41.347 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+42.03 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=57.549 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+46.12 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=34.995 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+50.21 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=61.771 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+54.31 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=43.175 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+58.39 ping 192.168.102.2 -c 1 -w 1000
+
+*192.168.2.1 icmp_seq=1 ttl=253 time=41.449 ms (ICMP type:3, code:1, Destination host unreachable)
+
+PC2> 
+62.53 ping 192.168.102.2 -c 1 -w 1000
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=46.930 ms
+
+PC2> 

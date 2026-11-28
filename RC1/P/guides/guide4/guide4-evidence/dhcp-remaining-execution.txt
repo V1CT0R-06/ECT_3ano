@@ -1,0 +1,347 @@
+R1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1 service dhcp 
+service dhcp
+R1(config)#
+R1 ip dhcp excluded-address 192.168.2.1 
+ip dhcp excluded-address 192.168.2.1
+R1(config)#
+R1 ip dhcp excluded-address 192.168.2.22 
+ip dhcp excluded-address 192.168.2.22
+R1(config)#
+R1 ip dhcp excluded-address 192.168.2.254 
+ip dhcp excluded-address 192.168.2.254
+R1(config)#
+R1 ip dhcp excluded-address 192.168.3.1 
+ip dhcp excluded-address 192.168.3.1
+R1(config)#
+R1 ip dhcp excluded-address 192.168.3.33 
+ip dhcp excluded-address 192.168.3.33
+R1(config)#
+R1 ip dhcp excluded-address 192.168.3.254 
+ip dhcp excluded-address 192.168.3.254
+R1(config)#
+R1 ip dhcp pool LAN2 
+ip dhcp pool LAN2
+R1(dhcp-config)#
+R1 network 192.168.2.0 255.255.255.0 
+network 192.168.2.0 255.255.255.0
+R1(dhcp-config)#
+R1 default-router 192.168.2.254 
+default-router 192.168.2.254
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp pool LAN3 
+ip dhcp pool LAN3
+R1(dhcp-config)#
+R1 network 192.168.3.0 255.255.255.0 
+network 192.168.3.0 255.255.255.0
+R1(dhcp-config)#
+R1 default-router 192.168.3.1 
+default-router 192.168.3.1
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 end 
+end
+R1#
+R2 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2 service dhcp 
+service dhcp
+R2(config)#
+R2 interface GigabitEthernet0/0 
+interface GigabitEthernet0/0
+R2(config-if)#
+R2 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+R2(config-if)#
+R2 exit 
+exit
+R2(config)#
+R2 end 
+end
+R2#
+{'capture_compute_id': 'local', 'capture_file_name': '2-optional-lans-dhcp-4ed16aec-9bbc-4052-ab97-bfa0570b9d21.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/2-optional-lans-dhcp-4ed16aec-9bbc-4052-ab97-bfa0570b9d21.pcap', 'capturing': True, 'filters': {}, 'link_id': '4ed16aec-9bbc-4052-ab97-bfa0570b9d21', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 2, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'f2/0', 'x': 70, 'y': 40}, 'node_id': '3b966c11-c8d4-4d41-962a-55fce326995a', 'port_number': 0}, {'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e0', 'x': -27, 'y': 3}, 'node_id': '347e66cb-88e9-45a5-941e-bae397a1a277', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+{'capture_compute_id': 'local', 'capture_file_name': '2-optional-lans-dhcp-26c616f7-c99f-464e-99b8-ba384128c237.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/2-optional-lans-dhcp-26c616f7-c99f-464e-99b8-ba384128c237.pcap', 'capturing': True, 'filters': {}, 'link_id': '26c616f7-c99f-464e-99b8-ba384128c237', 'link_style': {'color': '#000000', 'type': 1, 'width': 2}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'g0/0', 'x': 61, 'y': 50}, 'node_id': '7516dad7-5b1f-41c4-aedc-7d7b3c2d3540', 'port_number': 0}, {'adapter_number': 0, 'label': {'rotation': 0, 'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': 'e1', 'x': -28, 'y': 1}, 'node_id': 'c9eda2f4-8297-40d8-b56d-68e4946a5582', 'port_number': 1}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+PC3 ip dhcp 
+ip dhcp
+DDORA IP 192.168.3.2/24 GW 192.168.3.1
+
+PC3> 
+PC3 show ip 
+show ip
+
+NAME        : PC3[1]
+IP/MASK     : 192.168.3.2/24
+GATEWAY     : 192.168.3.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:02
+LPORT       : 10040
+RHOST:PORT  : 127.0.0.1:10041
+MTU         : 1500
+
+PC3> 
+R1 show ip dhcp binding 
+
+*Nov 10 11:47:59.907: %SYS-5-CONFIG_I: Configured from console by console
+R1#show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+172.25.156.2        0100.5079.6668.06       Nov 11 2026 11:42 AM    Automatic
+172.25.158.2        0100.5079.6668.09       Nov 11 2026 11:43 AM    Automatic
+172.25.158.130      0100.5079.6668.0a       Nov 11 2026 11:43 AM    Automatic
+172.25.159.2        0100.5079.6668.08       Nov 11 2026 11:43 AM    Automatic
+172.25.159.66       0100.5079.6668.0b       Nov 11 2026 11:44 AM    Automatic
+172.25.159.130      0100.5079.6668.07       Nov 11 2026 11:43 AM    Automatic
+172.25.159.194      0100.5079.6668.0c       Nov 11 2026 11:44 AM    Automatic
+172.25.159.226      0100.5079.6668.0d       Nov 11 2026 11:44 AM    Automatic
+192.168.3.2         0100.5079.6668.02       Nov 11 2026 11:48 AM    Automatic
+R1#
+PC3 ping 192.168.102.2 -c 3 
+ping 192.168.102.2 -c 3
+
+Redirect Network, gateway 192.168.3.1 -> 192.168.3.254
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=62 time=39.332 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=62 time=38.785 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=62 time=29.822 ms
+
+PC3> 
+PC3 ip dhcp -x 
+ip dhcp -x
+
+PC3> 
+PC3 ip 192.168.3.33/24 192.168.3.1 
+ip 192.168.3.33/24 192.168.3.1
+Checking for duplicate address...
+PC3 : 192.168.3.33 255.255.255.0 gateway 192.168.3.1
+
+PC3> 
+PC3 save 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC3> 
+PC4 ip dhcp 
+ip dhcp
+DDORA IP 192.168.2.2/24 GW 192.168.2.254
+
+PC4> 
+PC4 show ip 
+show ip
+
+NAME        : PC4[1]
+IP/MASK     : 192.168.2.2/24
+GATEWAY     : 192.168.2.254
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:03
+LPORT       : 10042
+RHOST:PORT  : 127.0.0.1:10043
+MTU         : 1500
+
+PC4> 
+R1 show ip dhcp binding 
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/	 	    Lease expiration        Type
+		    Hardware address/
+		    User name
+172.25.156.2        0100.5079.6668.06       Nov 11 2026 11:42 AM    Automatic
+172.25.158.2        0100.5079.6668.09       Nov 11 2026 11:43 AM    Automatic
+172.25.158.130      0100.5079.6668.0a       Nov 11 2026 11:43 AM    Automatic
+172.25.159.2        0100.5079.6668.08       Nov 11 2026 11:43 AM    Automatic
+172.25.159.66       0100.5079.6668.0b       Nov 11 2026 11:44 AM    Automatic
+172.25.159.130      0100.5079.6668.07       Nov 11 2026 11:43 AM    Automatic
+172.25.159.194      0100.5079.6668.0c       Nov 11 2026 11:44 AM    Automatic
+172.25.159.226      0100.5079.6668.0d       Nov 11 2026 11:44 AM    Automatic
+192.168.2.2         0100.5079.6668.03       Nov 11 2026 11:48 AM    Automatic
+R1#
+PC4 ping 192.168.102.2 -c 3 
+ping 192.168.102.2 -c 3
+
+Redirect Network, gateway 192.168.2.254 -> 192.168.2.1
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=63 time=21.225 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=63 time=11.768 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=63 time=16.193 ms
+
+PC4> 
+PC4 ip dhcp -x 
+ip dhcp -x
+
+PC4> 
+PC4 ip 192.168.2.22/24 192.168.2.254 
+ip 192.168.2.22/24 192.168.2.254
+Checking for duplicate address...
+PC4 : 192.168.2.22 255.255.255.0 gateway 192.168.2.254
+
+PC4> 
+PC4 save 
+save
+Saving startup configuration to startup.vpc
+.  done
+
+PC4> 
+R1 show ip dhcp pool 
+show ip dhcp pool
+
+Pool 1 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.1.103        192.168.1.1      - 192.168.1.254     0
+
+Pool VLAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 510
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.156.3         172.25.156.1     - 172.25.157.254    1
+
+Pool VLAN3 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.131       172.25.159.129   - 172.25.159.158    1
+
+Pool VLAN4 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.3         172.25.159.1     - 172.25.159.62     1
+
+Pool VLAN5 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.3         172.25.158.1     - 172.25.158.126    1
+
+Pool VLAN6 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 126
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.158.131       172.25.158.129   - 172.25.158.254    1
+
+Pool VLAN7 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.67        172.25.159.65    - 172.25.159.126    1
+
+Pool VLAN8 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.195       172.25.159.193   - 172.25.159.222    1
+
+Pool VLAN9 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 6
+ Leased addresses               : 1
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 172.25.159.227       172.25.159.225   - 172.25.159.230    1
+
+Pool LAN2 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.2.3          192.168.2.1      - 192.168.2.254     0
+
+Pool LAN3 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 192.168.3.3          192.168.3.1      - 192.168.3.254     0
+R1#
+R1 show ip dhcp server statistics 
+show ip dhcp server statistics
+Memory usage         133110
+Address pools        11
+Database agents      0
+Automatic bindings   8
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         26
+DHCPREQUEST          14
+DHCPDECLINE          0
+DHCPRELEASE          4
+DHCPINFORM           0
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            14
+DHCPACK              14
+DHCPNAK              0
+R1#
+R1 write memory 
+write memory
+Building configuration...
+[OK]
+R1#
+R2 write memory 
+
+*Nov 10 11:48:00.135: %SYS-5-CONFIG_I: Configured from console by console
+R2#write memory
+Building configuration...
+[OK]
+R2#

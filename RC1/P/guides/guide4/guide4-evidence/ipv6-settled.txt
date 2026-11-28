@@ -1,0 +1,177 @@
+Connected to Dynamips VM "R3" (ID 3, type c7200) - Console port
+Press ENTER to get the prompt.
+1 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       D - EIGRP, EX - EIGRP external, NM - NEMO, ND - Neighbor Discovery
+       l - LISP
+       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+L   FF00::/8 [0/0]
+     via Null0, receive
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#interface GigabitEthernet0/0
+R3(config-if)#ipv6 address 2001:5755:1:2::/64 eui-64
+R3(config-if)#end
+R3#show ipv6 interface
+GigabitEthernet0/0 is up, line protocol is up
+  IPv6 is tentative, link-local address is FE80::C803:D2FF:FE0B:8 [TEN]
+  No Virtual link-local address(es):
+  Global unicast address(es):
+    2001:5755:1:1::156, subnet is 2001:5755:1:1::/64 [TEN]
+    2001:5755:1:2:C803:D2FF:FE0B:8, subnet is 2001:5755:1:2::/64 [EUI/TEN]
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF0B:8
+  MTU is 1500 bytes
+  ICMP error messages limited to one every 100 milliseconds
+  ICMP redirects are enabled
+  ICMP unreachables are sent
+  ND DAD is enabled, number of DAD attempts: 1
+  ND reachable time is 30000 milliseconds (using 30000)
+  ND advertised reachable time is 0 (unspecified)
+  ND advertised retransmit interval is 0 (unspecified)
+  ND router advertisements are sent every 200 seconds
+  ND router advertisements live for 1800 seconds
+  ND advertised default router preference is Medium
+  Hosts use stateless autoconfig for addresses.
+R3#show ipv6 interface brief
+Ethernet0/0                [administratively down/down]
+    unassigned
+GigabitEthernet0/0         [up/up]
+    FE80::C803:D2FF:FE0B:8
+    2001:5755:1:1::156
+    2001:5755:1:2:C803:D2FF:FE0B:8
+FastEthernet1/0            [up/up]
+    unassigned
+FastEthernet1/1            [administratively down/down]
+    unassigned
+FastEthernet2/0            [administratively down/down]
+    unassigned
+FastEthernet2/1            [administratively down/down]
+    unassigned
+NVI0                       [up/up]
+    unassigned
+R3#show ipv6 route
+IPv6 Routing Table - default - 1 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       D - EIGRP, EX - EIGRP external, NM - NEMO, ND - Neighbor Discovery
+       l - LISP
+       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+L   FF00::/8 [0/0]
+     via Null0, receive
+R3#show ipv6 interface brief
+Ethernet0/0                [administratively down/down]
+    unassigned
+GigabitEthernet0/0         [up/up]
+    FE80::C803:D2FF:FE0B:8
+    2001:5755:1:1::156
+    2001:5755:1:2:C803:D2FF:FE0B:8
+FastEthernet1/0            [up/up]
+    unassigned
+FastEthernet1/1            [administratively down/down]
+    unassigned
+FastEthernet2/0            [administratively down/down]
+    unassigned
+FastEthernet2/1            [administratively down/down]
+    unassigned
+NVI0                       [up/up]
+    unassigned
+R3#
+*Nov 10 11:48:44.223: %SYS-5-CONFIG_I: Configured from console by console
+*Nov 10 11:48:44.439: %SYS-5-CONFIG_I: Configured from console by console
+*Nov 10 11:48:44.631: %SYS-5-CONFIG_I: Configured from console by console
+R3#show ipv6 neighbors
+IPv6 Address                              Age Link-layer Addr State Interface
+FE80::250:79FF:FE66:6805                    0 0050.7966.6805  REACH Gi0/0
+FE80::250:79FF:FE66:6804                    0 0050.7966.6804  REACH Gi0/0
+2001:5755:1:1:2050:79FF:FE66:6805           0 0050.7966.6805  PROBE Gi0/0
+
+R3#write memory
+Warning: Attempting to overwrite an NVRAM configuration previously written
+by a different version of the system image.
+Overwrite the previous NVRAM configuration?[confirm]
+Building configuration...
+[OK]
+R3#
+R3#terminal length 0
+R3#terminal width 200
+R3#show ipv6 interface
+GigabitEthernet0/0 is up, line protocol is up
+  IPv6 is enabled, link-local address is FE80::C803:D2FF:FE0B:8 
+  No Virtual link-local address(es):
+  Global unicast address(es):
+    2001:5755:1:1::156, subnet is 2001:5755:1:1::/64 
+    2001:5755:1:2:C803:D2FF:FE0B:8, subnet is 2001:5755:1:2::/64 [EUI]
+  Joined group address(es):
+    FF02::1
+    FF02::2
+    FF02::1:FF00:156
+    FF02::1:FF0B:8
+  MTU is 1500 bytes
+  ICMP error messages limited to one every 100 milliseconds
+  ICMP redirects are enabled
+  ICMP unreachables are sent
+  ND DAD is enabled, number of DAD attempts: 1
+  ND reachable time is 30000 milliseconds (using 30000)
+  ND advertised reachable time is 0 (unspecified)
+  ND advertised retransmit interval is 0 (unspecified)
+  ND router advertisements are sent every 200 seconds
+  ND router advertisements live for 1800 seconds
+  ND advertised default router preference is Medium
+  Hosts use stateless autoconfig for addresses.
+R3#show ipv6 route
+IPv6 Routing Table - default - 5 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       D - EIGRP, EX - EIGRP external, NM - NEMO, ND - Neighbor Discovery
+       l - LISP
+       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+C   2001:5755:1:1::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:5755:1:1::156/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:5755:1:2::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:5755:1:2:C803:D2FF:FE0B:8/128 [0/0]
+     via GigabitEthernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+R3#show interfaces GigabitEthernet0/0
+GigabitEthernet0/0 is up, line protocol is up 
+  Hardware is i82543 (Livengood), address is ca03.d20b.0008 (bia ca03.d20b.0008)
+  Internet address is 192.168.102.156/23
+  MTU 1500 bytes, BW 1000000 Kbit/sec, DLY 10 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full Duplex, 1Gbps, link type is auto, media type is SX
+  output flow-control is XON, input flow-control is XON
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:20, output 00:00:00, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     344 packets input, 25002 bytes, 0 no buffer
+     Received 193 broadcasts (0 IP multicasts)
+     0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog, 0 multicast, 0 pause input
+     380 packets output, 38384 bytes, 0 underruns
+     0 output errors, 0 collisions, 1 interface resets
+     0 unknown protocol drops
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier, 0 pause output
+     0 output buffer failures, 0 output buffers swapped out
+R3#

@@ -1,0 +1,88 @@
+
+PC7> ip dhcp
+DORA IP 172.25.156.2/23 GW 172.25.156.1
+
+PC7> show ip
+
+NAME        : PC7[1]
+IP/MASK     : 172.25.156.2/23
+GATEWAY     : 172.25.156.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 86400, 86400/43200/75600
+MAC         : 00:50:79:66:68:06
+LPORT       : 10092
+RHOST:PORT  : 127.0.0.1:10093
+MTU         : 1500
+
+PC7> ping 172.25.156.1 -c 3
+
+84 bytes from 172.25.156.1 icmp_seq=1 ttl=255 time=111.441 ms
+84 bytes from 172.25.156.1 icmp_seq=2 ttl=255 time=10.360 ms
+84 bytes from 172.25.156.1 icmp_seq=3 ttl=255 time=9.942 ms
+
+PC7> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC7> ping 192.168.1.100 -c 3
+
+84 bytes from 192.168.1.100 icmp_seq=1 ttl=62 time=81.520 ms
+84 bytes from 192.168.1.100 icmp_seq=2 ttl=62 time=42.473 ms
+84 bytes from 192.168.1.100 icmp_seq=3 ttl=62 time=37.539 ms
+
+PC7> ping 192.168.102.2 -c 3
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=67.923 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=92.497 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=39.285 ms
+
+PC7> ping 172.25.156.2 -c 3
+
+172.25.156.2 icmp_seq=1 ttl=64 time=0.001 ms
+172.25.156.2 icmp_seq=2 ttl=64 time=0.001 ms
+172.25.156.2 icmp_seq=3 ttl=64 time=0.001 ms
+
+PC7> ping 172.25.159.130 -c 3
+
+84 bytes from 172.25.159.130 icmp_seq=1 ttl=63 time=24.517 ms
+84 bytes from 172.25.159.130 icmp_seq=2 ttl=63 time=21.872 ms
+84 bytes from 172.25.159.130 icmp_seq=3 ttl=63 time=23.444 ms
+
+PC7> ping 172.25.159.2 -c 3
+
+84 bytes from 172.25.159.2 icmp_seq=1 ttl=63 time=19.421 ms
+84 bytes from 172.25.159.2 icmp_seq=2 ttl=63 time=20.255 ms
+84 bytes from 172.25.159.2 icmp_seq=3 ttl=63 time=18.592 ms
+
+PC7> ping 172.25.158.2 -c 3
+
+84 bytes from 172.25.158.2 icmp_seq=1 ttl=63 time=20.035 ms
+84 bytes from 172.25.158.2 icmp_seq=2 ttl=63 time=24.794 ms
+84 bytes from 172.25.158.2 icmp_seq=3 ttl=63 time=18.649 ms
+
+PC7> ping 172.25.158.130 -c 3
+
+84 bytes from 172.25.158.130 icmp_seq=1 ttl=63 time=24.463 ms
+84 bytes from 172.25.158.130 icmp_seq=2 ttl=63 time=20.378 ms
+84 bytes from 172.25.158.130 icmp_seq=3 ttl=63 time=15.093 ms
+
+PC7> ping 172.25.159.66 -c 3
+
+84 bytes from 172.25.159.66 icmp_seq=1 ttl=63 time=143.597 ms
+84 bytes from 172.25.159.66 icmp_seq=2 ttl=63 time=18.495 ms
+84 bytes from 172.25.159.66 icmp_seq=3 ttl=63 time=143.869 ms
+
+PC7> ping 172.25.159.194 -c 3
+
+84 bytes from 172.25.159.194 icmp_seq=1 ttl=62 time=35.947 ms
+84 bytes from 172.25.159.194 icmp_seq=2 ttl=62 time=27.681 ms
+84 bytes from 172.25.159.194 icmp_seq=3 ttl=62 time=33.438 ms
+
+PC7> ping 172.25.159.226 -c 3
+
+84 bytes from 172.25.159.226 icmp_seq=1 ttl=62 time=28.854 ms
+84 bytes from 172.25.159.226 icmp_seq=2 ttl=62 time=43.778 ms
+84 bytes from 172.25.159.226 icmp_seq=3 ttl=62 time=44.595 ms
+
+PC7> 

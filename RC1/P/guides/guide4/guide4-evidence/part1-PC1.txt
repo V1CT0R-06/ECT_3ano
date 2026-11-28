@@ -1,0 +1,62 @@
+
+PC1> ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=222.885 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=74.810 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=59.312 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=56.356 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=60.473 ms
+
+PC1> ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=71.023 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=62.844 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=41.464 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=59.614 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=83.354 ms
+
+PC1> ping 192.168.102.2 -c 5
+
+84 bytes from 192.168.102.2 icmp_seq=1 ttl=61 time=60.192 ms
+84 bytes from 192.168.102.2 icmp_seq=2 ttl=61 time=72.933 ms
+84 bytes from 192.168.102.2 icmp_seq=3 ttl=61 time=56.755 ms
+84 bytes from 192.168.102.2 icmp_seq=4 ttl=61 time=60.165 ms
+84 bytes from 192.168.102.2 icmp_seq=5 ttl=61 time=41.565 ms
+
+PC1> ping 192.168.102.2 -2 -p 80 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=61.102 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=64.387 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=41.504 ms
+
+PC1> ping 192.168.102.2 -2 -p 22 -c 3
+
+84 bytes from 192.168.102.2 udp_seq=1 ttl=61 time=65.107 ms
+84 bytes from 192.168.102.2 udp_seq=2 ttl=61 time=53.319 ms
+84 bytes from 192.168.102.2 udp_seq=3 ttl=61 time=73.799 ms
+
+PC1> ping 192.168.102.2 -3 -p 80 -c 3
+
+Connect   80@192.168.102.2 seq=1 ttl=61 time=46.502 ms
+SendData  80@192.168.102.2 seq=1 ttl=61 time=45.685 ms
+Close     80@192.168.102.2 seq=1 ttl=61 time=45.449 ms
+Connect   80@192.168.102.2 seq=2 ttl=61 time=47.808 ms
+SendData  80@192.168.102.2 seq=2 ttl=61 time=42.344 ms
+Close     80@192.168.102.2 seq=2 ttl=61 time=69.710 ms
+Connect   80@192.168.102.2 seq=3 ttl=61 time=57.593 ms
+SendData  80@192.168.102.2 seq=3 ttl=61 time=50.007 ms
+Close     80@192.168.102.2 seq=3 ttl=61 time=62.324 ms
+
+PC1> ping 192.168.102.2 -3 -p 22 -c 3
+
+Connect   22@192.168.102.2 seq=1 ttl=61 time=45.807 ms
+SendData  22@192.168.102.2 seq=1 ttl=61 time=43.485 ms
+Close     22@192.168.102.2 seq=1 ttl=61 time=44.674 ms
+Connect   22@192.168.102.2 seq=2 ttl=61 time=41.429 ms
+SendData  22@192.168.102.2 seq=2 ttl=61 time=48.487 ms
+Close     22@192.168.102.2 seq=2 ttl=61 time=44.990 ms
+Connect   22@192.168.102.2 seq=3 ttl=61 time=55.792 ms
+SendData  22@192.168.102.2 seq=3 ttl=61 time=37.891 ms
+Close     22@192.168.102.2 seq=3 ttl=61 time=49.250 ms
+
+PC1> 

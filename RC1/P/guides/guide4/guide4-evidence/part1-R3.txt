@@ -1,0 +1,427 @@
+Connected to Dynamips VM "R3" (ID 3, type c7200) - Console port
+Press ENTER to get the prompt.
+!
+interface GigabitEthernet0/0
+ ip address 192.168.102.156 255.255.254.0
+ ip nat outside
+ ip virtual-reassembly in
+ duplex full
+ speed 1000
+ media-type gbic
+ negotiation auto
+!
+interface FastEthernet1/0
+ ip address 192.168.2.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly in
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip nat pool MYNATPOOL 192.168.102.157 192.168.102.157 netmask 255.255.255.0
+ip nat inside source list 2 pool MYNATPOOL overload
+ip route 192.168.0.0 255.255.252.0 192.168.2.254
+!
+access-list 2 permit 192.168.0.0 0.0.3.255
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+mgcp profile default
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+ transport input all
+!
+end
+
+R3#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+Ethernet0/0                unassigned      YES NVRAM  administratively down down    
+GigabitEthernet0/0         192.168.102.156 YES NVRAM  up                    up      
+FastEthernet1/0            192.168.2.1     YES NVRAM  up                    up      
+FastEthernet1/1            unassigned      YES NVRAM  administratively down down    
+FastEthernet2/0            unassigned      YES NVRAM  administratively down down    
+FastEthernet2/1            unassigned      YES NVRAM  administratively down down    
+NVI0                       192.168.102.156 YES unset  up                    up      
+R3#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is not set
+
+S     192.168.0.0/22 [1/0] via 192.168.2.254
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, FastEthernet1/0
+L        192.168.2.1/32 is directly connected, FastEthernet1/0
+C     192.168.102.0/23 is directly connected, GigabitEthernet0/0
+      192.168.102.0/32 is subnetted, 1 subnets
+L        192.168.102.156 is directly connected, GigabitEthernet0/0
+R3#show ip nat translations
+R3#show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+Peak translations: 0
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 0  Misses: 0
+CEF Translated packets: 0, CEF Punted packets: 0
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 1] access-list 2 pool MYNATPOOL refcount 0
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 0 (0%), misses 0
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#show ipv6 interface brief
+Ethernet0/0                [administratively down/down]
+    unassigned
+GigabitEthernet0/0         [up/up]
+    unassigned
+FastEthernet1/0            [up/up]
+    unassigned
+FastEthernet1/1            [administratively down/down]
+    unassigned
+FastEthernet2/0            [administratively down/down]
+    unassigned
+FastEthernet2/1            [administratively down/down]
+    unassigned
+NVI0                       [up/up]
+    unassigned
+R3#
+R3#terminal length 0
+R3#terminal width 200
+R3#clear ip nat translation *
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#no ip nat inside source list 2 pool MYNATPOOL overload
+R3(config)#ip nat inside source list 2 pool MYNATPOOL
+R3(config)#end
+R3#
+*Nov 10 11:36:16.995: %SYS-5-CONFIG_I: Configured from console by console
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:45313 192.168.1.100:45313  192.168.102.2:45313   192.168.102.2:45313
+icmp 192.168.102.157:45569 192.168.1.100:45569  192.168.102.2:45569   192.168.102.2:45569
+icmp 192.168.102.157:45825 192.168.1.100:45825  192.168.102.2:45825   192.168.102.2:45825
+icmp 192.168.102.157:46081 192.168.1.100:46081  192.168.102.2:46081   192.168.102.2:46081
+icmp 192.168.102.157:46337 192.168.1.100:46337  192.168.102.2:46337   192.168.102.2:46337
+--- 192.168.102.157       192.168.1.100         ---                   ---
+R3#show ip nat statistics
+Total active translations: 6 (0 static, 6 dynamic; 5 extended)
+Peak translations: 6, occurred 00:00:06 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 10  Misses: 0
+CEF Translated packets: 10, CEF Punted packets: 5
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 2] access-list 2 pool MYNATPOOL refcount 6
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 5
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#clear ip nat translation *
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:48129 192.168.1.200:48129  192.168.102.3:48129   192.168.102.3:48129
+icmp 192.168.102.157:48385 192.168.1.200:48385  192.168.102.3:48385   192.168.102.3:48385
+icmp 192.168.102.157:48641 192.168.1.200:48641  192.168.102.3:48641   192.168.102.3:48641
+icmp 192.168.102.157:48897 192.168.1.200:48897  192.168.102.3:48897   192.168.102.3:48897
+icmp 192.168.102.157:49153 192.168.1.200:49153  192.168.102.3:49153   192.168.102.3:49153
+--- 192.168.102.157       192.168.1.200         ---                   ---
+R3#show ip nat statistics
+Total active translations: 6 (0 static, 6 dynamic; 5 extended)
+Peak translations: 6, occurred 00:00:12 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 20  Misses: 0
+CEF Translated packets: 20, CEF Punted packets: 5
+Expired translations: 0
+Dynamic mappings:
+-- Inside Source
+[Id: 2] access-list 2 pool MYNATPOOL refcount 6
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 5
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#ip nat translation timeout 60
+R3(config)#end
+R3#clear ip nat translation *
+R3#
+*Nov 10 11:36:33.971: %SYS-5-CONFIG_I: Configured from console by console
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1282 192.168.1.200:1282    192.168.102.2:1282    192.168.102.2:1282
+--- 192.168.102.157       192.168.1.200         ---                   ---
+R3#show ip nat statistics
+Total active translations: 2 (0 static, 2 dynamic; 1 extended)
+Peak translations: 6, occurred 00:01:20 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 32  Misses: 0
+CEF Translated packets: 32, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 2] access-list 2 pool MYNATPOOL refcount 2
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#ip nat translation timeout 86400
+R3(config)#end
+R3#clear ip nat translation *
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#no ip nat inside source list 2 pool MYNATPOOL
+R3(config)#ip nat inside source list 2 pool MYNATPOOL overload
+R3(config)#end
+R3#
+*Nov 10 11:37:42.119: %SYS-5-CONFIG_I: Configured from console by console
+*Nov 10 11:37:42.287: %SYS-5-CONFIG_I: Configured from console by console
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+R3#show ip nat statistics
+Total active translations: 10 (0 static, 10 dynamic; 10 extended)
+Peak translations: 10, occurred 00:00:01 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 52  Misses: 0
+CEF Translated packets: 52, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 10
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+tcp 192.168.102.157:14503 192.168.1.100:14503   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:17163 192.168.1.100:17163   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:19241 192.168.1.100:19241   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:28458 192.168.1.100:28458   192.168.102.2:22      192.168.102.2:22
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+R3#show ip nat statistics
+Total active translations: 14 (0 static, 14 dynamic; 14 extended)
+Peak translations: 14, occurred 00:00:02 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 118  Misses: 0
+CEF Translated packets: 118, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 14
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+tcp 192.168.102.157:14503 192.168.1.100:14503   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:17163 192.168.1.100:17163   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:19241 192.168.1.100:19241   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:28458 192.168.1.100:28458   192.168.102.2:22      192.168.102.2:22
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+udp 192.168.102.157:9736  192.168.1.200:9736    192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:11363 192.168.1.200:11363   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:30135 192.168.1.200:30135   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:64040 192.168.1.200:64040   192.168.102.2:80      192.168.102.2:80
+R3#show ip nat statistics
+Total active translations: 18 (0 static, 18 dynamic; 18 extended)
+Peak translations: 18, occurred 00:00:02 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 184  Misses: 0
+CEF Translated packets: 184, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 18
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#ip nat inside source static 192.168.1.100 192.168.102.158
+R3(config)#end
+R3#
+*Nov 10 11:38:17.899: %SYS-5-CONFIG_I: Configured from console by console
+R3#show ip nat translations
+Pro Inside global         Inside local          Outside local         Outside global
+icmp 192.168.102.157:1538 192.168.1.100:1538    192.168.102.2:1538    192.168.102.2:1538
+icmp 192.168.102.157:1794 192.168.1.100:1794    192.168.102.2:1794    192.168.102.2:1794
+icmp 192.168.102.157:2050 192.168.1.100:2050    192.168.102.2:2050    192.168.102.2:2050
+icmp 192.168.102.157:2306 192.168.1.100:2306    192.168.102.2:2306    192.168.102.2:2306
+icmp 192.168.102.157:2818 192.168.1.100:2818    192.168.102.2:2818    192.168.102.2:2818
+icmp 192.168.102.158:10754 192.168.1.100:10754  192.168.102.2:10754   192.168.102.2:10754
+icmp 192.168.102.158:11010 192.168.1.100:11010  192.168.102.2:11010   192.168.102.2:11010
+icmp 192.168.102.158:11266 192.168.1.100:11266  192.168.102.2:11266   192.168.102.2:11266
+icmp 192.168.102.158:11522 192.168.1.100:11522  192.168.102.2:11522   192.168.102.2:11522
+icmp 192.168.102.158:11778 192.168.1.100:11778  192.168.102.2:11778   192.168.102.2:11778
+tcp 192.168.102.157:14503 192.168.1.100:14503   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:17163 192.168.1.100:17163   192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:19241 192.168.1.100:19241   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:28458 192.168.1.100:28458   192.168.102.2:22      192.168.102.2:22
+--- 192.168.102.158       192.168.1.100         ---                   ---
+icmp 192.168.102.157:3074 192.168.1.200:3074    192.168.102.2:3074    192.168.102.2:3074
+icmp 192.168.102.157:3330 192.168.1.200:3330    192.168.102.2:3330    192.168.102.2:3330
+icmp 192.168.102.157:3586 192.168.1.200:3586    192.168.102.2:3586    192.168.102.2:3586
+icmp 192.168.102.157:3842 192.168.1.200:3842    192.168.102.2:3842    192.168.102.2:3842
+icmp 192.168.102.157:4098 192.168.1.200:4098    192.168.102.2:4098    192.168.102.2:4098
+udp 192.168.102.157:9736  192.168.1.200:9736    192.168.102.2:80      192.168.102.2:80
+udp 192.168.102.157:11363 192.168.1.200:11363   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:30135 192.168.1.200:30135   192.168.102.2:22      192.168.102.2:22
+tcp 192.168.102.157:64040 192.168.1.200:64040   192.168.102.2:80      192.168.102.2:80
+R3#show ip nat statistics
+Total active translations: 24 (1 static, 23 dynamic; 23 extended)
+Peak translations: 24, occurred 00:00:01 ago
+Outside interfaces:
+  GigabitEthernet0/0
+Inside interfaces: 
+  FastEthernet1/0
+Hits: 194  Misses: 0
+CEF Translated packets: 194, CEF Punted packets: 20
+Expired translations: 6
+Dynamic mappings:
+-- Inside Source
+[Id: 3] access-list 2 pool MYNATPOOL refcount 18
+ pool MYNATPOOL: netmask 255.255.255.0
+	start 192.168.102.157 end 192.168.102.157
+	type generic, total addresses 1, allocated 1 (100%), misses 20
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+R3#

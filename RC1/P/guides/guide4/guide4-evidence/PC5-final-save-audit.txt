@@ -1,0 +1,17 @@
+
+PC5> show ip
+
+NAME        : PC5[1]
+IP/MASK     : 192.168.102.2/23
+GATEWAY     : 0.0.0.0
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 10044
+RHOST:PORT  : 127.0.0.1:10045
+MTU         : 1500
+
+PC5> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC5> 

@@ -1,0 +1,783 @@
+ADDED ESW1
+ADDED Switch5
+ADDED PC7
+ADDED PC8
+ADDED Switch6
+ADDED PC9
+ADDED PC10
+ADDED Switch7
+ADDED PC11
+ADDED PC12
+ADDED Switch8
+ADDED PC13
+ADDED PC14
+LINK ESW1 0 0 R1 1 0
+LINK ESW1 0 1 R2 1 0
+LINK ESW1 1 0 Switch5 0 0
+LINK Switch5 0 1 PC7 0 0
+LINK Switch5 0 4 PC8 0 0
+LINK ESW1 1 1 Switch6 0 0
+LINK Switch6 0 1 PC9 0 0
+LINK Switch6 0 4 PC10 0 0
+LINK ESW1 1 2 Switch7 0 0
+LINK Switch7 0 1 PC11 0 0
+LINK Switch7 0 4 PC12 0 0
+LINK R2 1 1 Switch8 0 0
+LINK Switch8 0 1 PC13 0 0
+LINK Switch8 0 4 PC14 0 0
+Topology additions complete; waiting for ESW boot
+ESW1 vlan database 
+vlan database
+ESW1(vlan)#
+ESW1 vlan 2 
+vlan 2
+VLAN 2 added:
+    Name: VLAN0002
+ESW1(vlan)#
+ESW1 vlan 3 
+vlan 3
+VLAN 3 added:
+    Name: VLAN0003
+ESW1(vlan)#
+ESW1 vlan 4 
+vlan 4
+VLAN 4 added:
+    Name: VLAN0004
+ESW1(vlan)#
+ESW1 vlan 5 
+vlan 5
+VLAN 5 added:
+    Name: VLAN0005
+ESW1(vlan)#
+ESW1 vlan 6 
+vlan 6
+VLAN 6 added:
+    Name: VLAN0006
+ESW1(vlan)#
+ESW1 vlan 7 
+vlan 7
+VLAN 7 added:
+    Name: VLAN0007
+ESW1(vlan)#
+ESW1 exit 
+exit
+APPLY completed.
+Exiting....
+ESW1#
+ESW1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#
+ESW1 ip routing 
+ip routing
+ESW1(config)#
+ESW1 service dhcp 
+service dhcp
+ESW1(config)#
+ESW1 interface Vlan2 
+interface Vlan2
+ESW1(config-if)#
+ESW1 ip address 172.25.156.1 255.255.254.0 
+ip address 172.25.156.1 255.255.254.0
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan3 
+interface Vlan3
+ESW1(config-if)#
+ESW1 ip address 172.25.159.129 255.255.255.224 
+ip address 172.25.159.129 255.255.255.224
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan4 
+interface Vlan4
+ESW1(config-if)#
+ESW1 ip address 172.25.159.1 255.255.255.192 
+ip address 172.25.159.1 255.255.255.192
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan5 
+interface Vlan5
+ESW1(config-if)#
+ESW1 ip address 172.25.158.1 255.255.255.128 
+ip address 172.25.158.1 255.255.255.128
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan6 
+interface Vlan6
+ESW1(config-if)#
+ESW1 ip address 172.25.158.129 255.255.255.128 
+ip address 172.25.158.129 255.255.255.128
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan7 
+interface Vlan7
+ESW1(config-if)#
+ESW1 ip address 172.25.159.65 255.255.255.192 
+ip address 172.25.159.65 255.255.255.192
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface FastEthernet1/0 
+interface FastEthernet1/0
+ESW1(config-if)#
+ESW1 switchport trunk encapsulation dot1q 
+switchport trunk encapsulation dot1q
+ESW1(config-if)#
+ESW1 switchport mode trunk 
+switchport mode trunk
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface FastEthernet1/1 
+interface FastEthernet1/1
+ESW1(config-if)#
+ESW1 switchport trunk encapsulation dot1q 
+switchport trunk encapsulation dot1q
+ESW1(config-if)#
+ESW1 switchport mode trunk 
+switchport mode trunk
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface FastEthernet1/2 
+interface FastEthernet1/2
+ESW1(config-if)#
+ESW1 switchport trunk encapsulation dot1q 
+switchport trunk encapsulation dot1q
+ESW1(config-if)#
+ESW1 switchport mode trunk 
+switchport mode trunk
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 end 
+end
+ESW1#
+R2 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2 service dhcp 
+service dhcp
+R2(config)#
+R2 interface FastEthernet1/1 
+interface FastEthernet1/1
+R2(config-if)#
+R2 no shutdown 
+no shutdown
+R2(config-if)#
+R2 exit 
+exit
+R2(config)#
+R2 interface FastEthernet1/1.8 
+interface FastEthernet1/1.8
+R2(config-subif)#
+R2 encapsulation dot1Q 8 
+encapsulation dot1Q 8
+R2(config-subif)#
+R2 ip address 172.25.159.193 255.255.255.224 
+ip address 172.25.159.193 255.255.255.224
+R2(config-subif)#
+R2 exit 
+exit
+R2(config)#
+R2 interface FastEthernet1/1.9 
+interface FastEthernet1/1.9
+R2(config-subif)#
+R2 encapsulation dot1Q 9 
+encapsulation dot1Q 9
+R2(config-subif)#
+R2 ip address 172.25.159.225 255.255.255.248 
+ip address 172.25.159.225 255.255.255.248
+R2(config-subif)#
+R2 exit 
+exit
+R2(config)#
+R2 end 
+end
+R2#
+ESW1 show vlan-switch brief 
+
+*Mar  1 00:00:40.147: %DTP-5-TRUNKPORTON: Port Fa1/0 has become dot1q trunk
+*Mar  1 00:00:40.927: %SYS-5-CONFIG_I: Configured from console by console
+*Mar  1 00:00:40.935: %DTP-5-TRUNKPORTON: Port Fa1/1-2 has become dot1q trunk
+ESW1#show vlan-switch brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa1/3, Fa1/4, Fa1/5, Fa1/6, Fa1/7, Fa1/8, Fa1/9, Fa1/10, Fa1/11, Fa1/12, Fa1/13, Fa1/14, Fa1/15
+2    VLAN0002                         active    
+3    VLAN0003                         active    
+4    VLAN0004                         active    
+5    VLAN0005                         active    
+6    VLAN0006                         active    
+7    VLAN0007                         active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+ESW1#
+ESW1 show interfaces trunk 
+show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa1/0     on           802.1q         trunking      1
+Fa1/1     on           802.1q         trunking      1
+Fa1/2     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa1/0     1-1005
+Fa1/1     1-1005
+Fa1/2     1-1005
+
+Port      Vlans allowed and active in management domain
+Fa1/0     1-7
+Fa1/1     1-7
+Fa1/2     1-7
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa1/0     none
+Fa1/1     none
+Fa1/2     none
+ESW1#
+ESW1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#
+ESW1 interface FastEthernet0/0 
+interface FastEthernet0/0
+ESW1(config-if)#
+ESW1 ip address 172.25.159.234 255.255.255.252 
+ip address 172.25.159.234 255.255.255.252
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface FastEthernet0/1 
+interface FastEthernet0/1
+ESW1(config-if)#
+ESW1 ip address 172.25.159.238 255.255.255.252 
+ip address 172.25.159.238 255.255.255.252
+ESW1(config-if)#
+ESW1 no shutdown 
+no shutdown
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 end 
+end
+ESW1#
+R1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1 interface FastEthernet1/0 
+interface FastEthernet1/0
+R1(config-if)#
+R1 ip address 172.25.159.233 255.255.255.252 
+ip address 172.25.159.233 255.255.255.252
+R1(config-if)#
+R1 no shutdown 
+no shutdown
+R1(config-if)#
+R1 exit 
+exit
+R1(config)#
+R1 end 
+end
+R1#
+R2 configure terminal 
+
+*Nov 10 11:41:03.279: %SYS-5-CONFIG_I: Configured from console by console
+R2#
+*Nov 10 11:41:03.707: %LINK-3-UPDOWN: Interface FastEthernet1/1, changed state to up
+*Nov 10 11:41:04.707: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/1, changed state to up
+R2#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2 interface FastEthernet1/0 
+interface FastEthernet1/0
+R2(config-if)#
+R2 ip address 172.25.159.237 255.255.255.252 
+ip address 172.25.159.237 255.255.255.252
+R2(config-if)#
+R2 no shutdown 
+no shutdown
+R2(config-if)#
+R2 exit 
+exit
+R2(config)#
+R2 end 
+end
+R2#
+R1 ping 172.25.159.234 repeat 5 
+ping 172.25.159.234 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.234, timeout is 2 seconds:
+UUUUU
+Success rate is 0 percent (0/5)
+R1#
+R2 ping 172.25.159.238 repeat 5 
+ping 172.25.159.238 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.238, timeout is 2 seconds:
+UUUUU
+Success rate is 0 percent (0/5)
+R2#
+ESW1 ping 172.25.159.233 repeat 5 
+
+*Mar  1 00:00:50.515: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#ping 172.25.159.233 repeat 5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.233, timeout is 2 seconds:
+
+*Mar  1 00:00:51.683: %LINK-3-UPDOWN: Interface FastEthernet0/0, changed state to up
+*Mar  1 00:00:52.243: %LINK-3-UPDOWN: Interface FastEthernet0/1, changed state to up
+*Mar  1 00:00:52.819: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up.
+*Mar  1 00:00:53.243: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up.!!!
+Success rate is 60 percent (3/5), round-trip min/avg/max = 88/89/92 ms
+ESW1#
+ESW1 ping 172.25.159.237 repeat 5 
+ping 172.25.159.237 repeat 5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 172.25.159.237, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 60/67/88 ms
+ESW1#
+R1 configure terminal 
+
+*Nov 10 11:41:15.171: %SYS-5-CONFIG_I: Configured from console by console
+R1#
+*Nov 10 11:41:17.023: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Nov 10 11:41:18.023: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+R1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1 ip route 172.25.156.0 255.255.252.0 172.25.159.234 
+ip route 172.25.156.0 255.255.252.0 172.25.159.234
+R1(config)#
+R1 end 
+end
+R1#
+R2 configure terminal 
+
+*Nov 10 11:41:15.879: %SYS-5-CONFIG_I: Configured from console by console
+R2#
+*Nov 10 11:41:17.675: %LINK-3-UPDOWN: Interface FastEthernet1/0, changed state to up
+*Nov 10 11:41:18.675: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet1/0, changed state to up
+R2#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2 ip route 172.25.156.0 255.255.252.0 172.25.159.238 
+ip route 172.25.156.0 255.255.252.0 172.25.159.238
+R2(config)#
+R2 end 
+end
+R2#
+ESW1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#
+ESW1 ip route 0.0.0.0 0.0.0.0 172.25.159.237 
+ip route 0.0.0.0 0.0.0.0 172.25.159.237
+ESW1(config)#
+ESW1 end 
+end
+ESW1#
+R3 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R3(config)#
+R3 ip route 172.25.156.0 255.255.252.0 192.168.2.254 
+ip route 172.25.156.0 255.255.252.0 192.168.2.254
+R3(config)#
+R3 access-list 2 permit 172.25.156.0 0.0.3.255 
+access-list 2 permit 172.25.156.0 0.0.3.255
+R3(config)#
+R3 end 
+end
+R3#
+ESW1 show ip route 
+show ip route
+Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route
+
+Gateway of last resort is 172.25.159.237 to network 0.0.0.0
+
+     172.25.0.0/30 is subnetted, 2 subnets
+C       172.25.159.232 is directly connected, FastEthernet0/0
+C       172.25.159.236 is directly connected, FastEthernet0/1
+S*   0.0.0.0/0 [1/0] via 172.25.159.237
+ESW1#
+*Mar  1 00:01:01.191: %SYS-5-CONFIG_I: Configured from console by console
+ESW1#
+R1 show ip route 
+
+*Nov 10 11:41:22.683: %SYS-5-CONFIG_I: Configured from console by console
+R1#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 192.168.3.254 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.3.254
+      172.25.0.0/16 is variably subnetted, 3 subnets, 3 masks
+S        172.25.156.0/22 [1/0] via 172.25.159.234
+C        172.25.159.232/30 is directly connected, FastEthernet1/0
+L        172.25.159.233/32 is directly connected, FastEthernet1/0
+      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.1.0/24 is directly connected, GigabitEthernet0/0
+L        192.168.1.1/32 is directly connected, GigabitEthernet0/0
+      192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.3.0/24 is directly connected, FastEthernet2/0
+L        192.168.3.1/32 is directly connected, FastEthernet2/0
+R1#
+R2 show ip route 
+
+*Nov 10 11:41:22.919: %SYS-5-CONFIG_I: Configured from console by console
+R2#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 192.168.2.1 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.2.1
+      172.25.0.0/16 is variably subnetted, 7 subnets, 5 masks
+S        172.25.156.0/22 [1/0] via 172.25.159.238
+C        172.25.159.192/27 is directly connected, FastEthernet1/1.8
+L        172.25.159.193/32 is directly connected, FastEthernet1/1.8
+C        172.25.159.224/29 is directly connected, FastEthernet1/1.9
+L        172.25.159.225/32 is directly connected, FastEthernet1/1.9
+C        172.25.159.236/30 is directly connected, FastEthernet1/0
+L        172.25.159.237/32 is directly connected, FastEthernet1/0
+S     192.168.1.0/24 [1/0] via 192.168.3.1
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, GigabitEthernet0/0
+L        192.168.2.254/32 is directly connected, GigabitEthernet0/0
+      192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.3.0/24 is directly connected, FastEthernet2/0
+L        192.168.3.254/32 is directly connected, FastEthernet2/0
+R2#
+R3 show ip route 
+
+*Nov 10 11:41:23.523: %SYS-5-CONFIG_I: Configured from console by console
+R3#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is not set
+
+      172.25.0.0/22 is subnetted, 1 subnets
+S        172.25.156.0 [1/0] via 192.168.2.254
+S     192.168.0.0/22 [1/0] via 192.168.2.254
+      192.168.2.0/24 is variably subnetted, 2 subnets, 2 masks
+C        192.168.2.0/24 is directly connected, FastEthernet1/0
+L        192.168.2.1/32 is directly connected, FastEthernet1/0
+C     192.168.102.0/23 is directly connected, GigabitEthernet0/0
+      192.168.102.0/32 is subnetted, 1 subnets
+L        192.168.102.156 is directly connected, GigabitEthernet0/0
+R3#
+R1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1 service dhcp 
+service dhcp
+R1(config)#
+R1 ip dhcp excluded-address 172.25.156.1 
+ip dhcp excluded-address 172.25.156.1
+R1(config)#
+R1 ip dhcp pool VLAN2 
+ip dhcp pool VLAN2
+R1(dhcp-config)#
+R1 network 172.25.156.0 255.255.254.0 
+network 172.25.156.0 255.255.254.0
+R1(dhcp-config)#
+R1 default-router 172.25.156.1 
+default-router 172.25.156.1
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.159.129 
+ip dhcp excluded-address 172.25.159.129
+R1(config)#
+R1 ip dhcp pool VLAN3 
+ip dhcp pool VLAN3
+R1(dhcp-config)#
+R1 network 172.25.159.128 255.255.255.224 
+network 172.25.159.128 255.255.255.224
+R1(dhcp-config)#
+R1 default-router 172.25.159.129 
+default-router 172.25.159.129
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.159.1 
+ip dhcp excluded-address 172.25.159.1
+R1(config)#
+R1 ip dhcp pool VLAN4 
+ip dhcp pool VLAN4
+R1(dhcp-config)#
+R1 network 172.25.159.0 255.255.255.192 
+network 172.25.159.0 255.255.255.192
+R1(dhcp-config)#
+R1 default-router 172.25.159.1 
+default-router 172.25.159.1
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.158.1 
+ip dhcp excluded-address 172.25.158.1
+R1(config)#
+R1 ip dhcp pool VLAN5 
+ip dhcp pool VLAN5
+R1(dhcp-config)#
+R1 network 172.25.158.0 255.255.255.128 
+network 172.25.158.0 255.255.255.128
+R1(dhcp-config)#
+R1 default-router 172.25.158.1 
+default-router 172.25.158.1
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.158.129 
+ip dhcp excluded-address 172.25.158.129
+R1(config)#
+R1 ip dhcp pool VLAN6 
+ip dhcp pool VLAN6
+R1(dhcp-config)#
+R1 network 172.25.158.128 255.255.255.128 
+network 172.25.158.128 255.255.255.128
+R1(dhcp-config)#
+R1 default-router 172.25.158.129 
+default-router 172.25.158.129
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.159.65 
+ip dhcp excluded-address 172.25.159.65
+R1(config)#
+R1 ip dhcp pool VLAN7 
+ip dhcp pool VLAN7
+R1(dhcp-config)#
+R1 network 172.25.159.64 255.255.255.192 
+network 172.25.159.64 255.255.255.192
+R1(dhcp-config)#
+R1 default-router 172.25.159.65 
+default-router 172.25.159.65
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.159.193 
+ip dhcp excluded-address 172.25.159.193
+R1(config)#
+R1 ip dhcp pool VLAN8 
+ip dhcp pool VLAN8
+R1(dhcp-config)#
+R1 network 172.25.159.192 255.255.255.224 
+network 172.25.159.192 255.255.255.224
+R1(dhcp-config)#
+R1 default-router 172.25.159.193 
+default-router 172.25.159.193
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 ip dhcp excluded-address 172.25.159.225 
+ip dhcp excluded-address 172.25.159.225
+R1(config)#
+R1 ip dhcp pool VLAN9 
+ip dhcp pool VLAN9
+R1(dhcp-config)#
+R1 network 172.25.159.224 255.255.255.248 
+network 172.25.159.224 255.255.255.248
+R1(dhcp-config)#
+R1 default-router 172.25.159.225 
+default-router 172.25.159.225
+R1(dhcp-config)#
+R1 exit 
+exit
+R1(config)#
+R1 end 
+end
+R1#
+ESW1 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+ESW1(config)#
+ESW1 interface Vlan2 
+interface Vlan2
+ESW1(config-if)#
+ESW1 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan3 
+interface Vlan3
+ESW1(config-if)#
+ESW1 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan4 
+interface Vlan4
+ESW1(config-if)#
+ESW1 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan5 
+interface Vlan5
+ESW1(config-if)#
+ESW1 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan6 
+interface Vlan6
+ESW1(config-if)#
+ESW1 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 interface Vlan7 
+interface Vlan7
+ESW1(config-if)#
+ESW1 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+ESW1(config-if)#
+ESW1 exit 
+exit
+ESW1(config)#
+ESW1 end 
+end
+ESW1#
+R2 configure terminal 
+configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2 interface FastEthernet1/1.8 
+interface FastEthernet1/1.8
+R2(config-subif)#
+R2 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+R2(config-subif)#
+R2 exit 
+exit
+R2(config)#
+R2 interface FastEthernet1/1.9 
+interface FastEthernet1/1.9
+R2(config-subif)#
+R2 ip helper-address 192.168.3.1 
+ip helper-address 192.168.3.1
+R2(config-subif)#
+R2 exit 
+exit
+R2(config)#
+R2 end 
+end
+R2#
+{'capture_compute_id': 'local', 'capture_file_name': '3-vlan-dhcp-a90a9fae-b8fc-4e17-9983-edd249c687fd.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/3-vlan-dhcp-a90a9fae-b8fc-4e17-9983-edd249c687fd.pcap', 'capturing': True, 'filters': {}, 'link_id': 'a90a9fae-b8fc-4e17-9983-edd249c687fd', 'link_style': {}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': '0/0'}, 'node_id': 'f49f9f1b-c7ac-4c9d-a984-9070073a8200', 'port_number': 0}, {'adapter_number': 1, 'label': {'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': '1/0'}, 'node_id': '3b966c11-c8d4-4d41-962a-55fce326995a', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+{'capture_compute_id': 'local', 'capture_file_name': '3-vlan-dhcp-aa7a904e-1226-494c-a221-f34b2f7bab0a.pcap', 'capture_file_path': '/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/captures/3-vlan-dhcp-aa7a904e-1226-494c-a221-f34b2f7bab0a.pcap', 'capturing': True, 'filters': {}, 'link_id': 'aa7a904e-1226-494c-a221-f34b2f7bab0a', 'link_style': {}, 'link_type': 'ethernet', 'nodes': [{'adapter_number': 0, 'label': {'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': '0/1'}, 'node_id': 'f49f9f1b-c7ac-4c9d-a984-9070073a8200', 'port_number': 1}, {'adapter_number': 1, 'label': {'style': 'font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;', 'text': '1/0'}, 'node_id': '7516dad7-5b1f-41c4-aedc-7d7b3c2d3540', 'port_number': 0}], 'project_id': '81939abb-6d5b-4509-8fe8-9ffeb92ade7d', 'suspend': False}
+PC7 ip dhcp 
+ip dhcp
+D
+PC7 show ip 
+
+Traceback (most recent call last):
+  File "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/run_part3.py", line 118, in <module>
+    run(name,'ping '+vlans[v][1]+' -c 3')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/run_part3.py", line 48, in run
+    c=cs[name];out=c.cmd(cmd,90);c.save_log('part3-'+name+'.txt');print(name,cmd,'\n'+out,flush=True)
+                   ~~~~~^^^^^^^^
+  File "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/labctl.py", line 54, in cmd
+    self.s.sendall(cmd.encode()+b'\r')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

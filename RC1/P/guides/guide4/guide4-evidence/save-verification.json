@@ -1,0 +1,12 @@
+{
+  "router_running_matches_startup": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "ESW1": true
+  },
+  "original_topology_retained": true,
+  "original_vpcs_ipv4_retained": true,
+  "cloud_present": false,
+  "project_file_matches_api": true
+}

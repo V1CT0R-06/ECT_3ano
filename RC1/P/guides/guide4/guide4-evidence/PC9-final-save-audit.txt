@@ -1,0 +1,19 @@
+
+PC9> show ip
+
+NAME        : PC9[1]
+IP/MASK     : 172.25.159.2/26
+GATEWAY     : 172.25.159.1
+DNS         : 
+DHCP SERVER : 192.168.3.1
+DHCP LEASE  : 85960, 86400/43200/75600
+MAC         : 00:50:79:66:68:08
+LPORT       : 10096
+RHOST:PORT  : 127.0.0.1:10097
+MTU         : 1500
+
+PC9> save
+Saving startup configuration to startup.vpc
+.  done
+
+PC9> 

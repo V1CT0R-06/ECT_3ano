@@ -1,0 +1,2604 @@
+[
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5002 -m 0 -i 1 -F -R -s 10036 -c 10037 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5001,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC1",
+      "x": 19,
+      "y": 67
+    },
+    "locked": false,
+    "name": "PC1",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/e54543e2-e13a-4e66-b621-afd7a2fb1254",
+    "node_id": "e54543e2-e13a-4e66-b621-afd7a2fb1254",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -482,
+    "y": -29,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5004 -m 1 -i 1 -F -R -s 10038 -c 10039 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5003,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC2",
+      "x": 18,
+      "y": 64
+    },
+    "locked": false,
+    "name": "PC2",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/27ffacfd-804f-425e-8281-b56b25125461",
+    "node_id": "27ffacfd-804f-425e-8281-b56b25125461",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -407,
+    "y": 45,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5006 -m 2 -i 1 -F -R -s 10040 -c 10041 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5005,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC3",
+      "x": 17,
+      "y": 60
+    },
+    "locked": false,
+    "name": "PC3",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/8f02c837-6750-4a1d-87d6-097691ebba2e",
+    "node_id": "8f02c837-6750-4a1d-87d6-097691ebba2e",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -32,
+    "y": 45,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5008 -m 3 -i 1 -F -R -s 10042 -c 10043 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5007,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC4",
+      "x": 17,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC4",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/14b95e73-93bc-47e2-a3ea-fcd921b19a2e",
+    "node_id": "14b95e73-93bc-47e2-a3ea-fcd921b19a2e",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": 492,
+    "y": -179,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5010 -m 4 -i 1 -F -R -s 10044 -c 10045 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5009,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC5",
+      "x": 17,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC5",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/ca55d093-12b2-40f1-8a75-16927d922ff3",
+    "node_id": "ca55d093-12b2-40f1-8a75-16927d922ff3",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": 192,
+    "y": 195,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5012 -m 5 -i 1 -F -R -s 10046 -c 10047 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5011,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC6",
+      "x": 17,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC6",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/4142995c-0387-4784-9090-0e96304eeb88",
+    "node_id": "4142995c-0387-4784-9090-0e96304eeb88",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": 492,
+    "y": 195,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5013,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 45,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "R1",
+      "x": 22,
+      "y": -25
+    },
+    "locked": false,
+    "name": "R1",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/dynamips/3b966c11-c8d4-4d41-962a-55fce326995a",
+    "node_id": "3b966c11-c8d4-4d41-962a-55fce326995a",
+    "node_type": "dynamips",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "GigabitEthernet0/0",
+        "port_number": 0,
+        "short_name": "g0/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/0",
+        "port_number": 0,
+        "short_name": "f1/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/1",
+        "port_number": 1,
+        "short_name": "f1/1"
+      },
+      {
+        "adapter_number": 2,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet2/0",
+        "port_number": 0,
+        "short_name": "f2/0"
+      },
+      {
+        "adapter_number": 2,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet2/1",
+        "port_number": 1,
+        "short_name": "f2/1"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "auto_delete_disks": true,
+      "aux": null,
+      "clock_divisor": 4,
+      "disk0": 0,
+      "disk1": 0,
+      "dynamips_id": 1,
+      "exec_area": 64,
+      "idlemax": 500,
+      "idlepc": "",
+      "idlesleep": 30,
+      "image": "c7200-adventerprisek9-mz.151-4.M2.image",
+      "image_md5sum": "d54b063e3d0b368a702ffb49f497825e",
+      "mac_addr": "ca01.d1fe.0000",
+      "midplane": "vxr",
+      "mmap": true,
+      "npe": "npe-400",
+      "nvram": 512,
+      "platform": "c7200",
+      "power_supplies": [
+        1,
+        1
+      ],
+      "ram": 512,
+      "sensors": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "slot0": "C7200-IO-GE-E",
+      "slot1": "PA-2FE-TX",
+      "slot2": "PA-2FE-TX",
+      "slot3": null,
+      "slot4": null,
+      "slot5": null,
+      "slot6": null,
+      "sparsemem": true,
+      "system_id": "FTX0945W0MY",
+      "usage": ""
+    },
+    "status": "started",
+    "symbol": ":/symbols/router.svg",
+    "template_id": "611b98fd-3202-4422-8ca6-511f70c624fe",
+    "width": 66,
+    "x": -258,
+    "y": -172,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5014,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 45,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "R2",
+      "x": 22,
+      "y": -25
+    },
+    "locked": false,
+    "name": "R2",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/dynamips/7516dad7-5b1f-41c4-aedc-7d7b3c2d3540",
+    "node_id": "7516dad7-5b1f-41c4-aedc-7d7b3c2d3540",
+    "node_type": "dynamips",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "GigabitEthernet0/0",
+        "port_number": 0,
+        "short_name": "g0/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/0",
+        "port_number": 0,
+        "short_name": "f1/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/1",
+        "port_number": 1,
+        "short_name": "f1/1"
+      },
+      {
+        "adapter_number": 2,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet2/0",
+        "port_number": 0,
+        "short_name": "f2/0"
+      },
+      {
+        "adapter_number": 2,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet2/1",
+        "port_number": 1,
+        "short_name": "f2/1"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "auto_delete_disks": true,
+      "aux": null,
+      "clock_divisor": 4,
+      "disk0": 0,
+      "disk1": 0,
+      "dynamips_id": 2,
+      "exec_area": 64,
+      "idlemax": 500,
+      "idlepc": "",
+      "idlesleep": 30,
+      "image": "c7200-adventerprisek9-mz.151-4.M2.image",
+      "image_md5sum": "d54b063e3d0b368a702ffb49f497825e",
+      "mac_addr": "ca02.d202.0000",
+      "midplane": "vxr",
+      "mmap": true,
+      "npe": "npe-400",
+      "nvram": 512,
+      "platform": "c7200",
+      "power_supplies": [
+        1,
+        1
+      ],
+      "ram": 512,
+      "sensors": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "slot0": "C7200-IO-GE-E",
+      "slot1": "PA-2FE-TX",
+      "slot2": "PA-2FE-TX",
+      "slot3": null,
+      "slot4": null,
+      "slot5": null,
+      "slot6": null,
+      "sparsemem": true,
+      "system_id": "FTX0945W0MY",
+      "usage": ""
+    },
+    "status": "started",
+    "symbol": ":/symbols/router.svg",
+    "template_id": "611b98fd-3202-4422-8ca6-511f70c624fe",
+    "width": 66,
+    "x": 192,
+    "y": -172,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5015,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 45,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "R3",
+      "x": -24,
+      "y": 11
+    },
+    "locked": false,
+    "name": "R3",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/dynamips/5985ff57-c0f8-45ad-b614-e90514c6ec0a",
+    "node_id": "5985ff57-c0f8-45ad-b614-e90514c6ec0a",
+    "node_type": "dynamips",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "GigabitEthernet0/0",
+        "port_number": 0,
+        "short_name": "g0/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/0",
+        "port_number": 0,
+        "short_name": "f1/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/1",
+        "port_number": 1,
+        "short_name": "f1/1"
+      },
+      {
+        "adapter_number": 2,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet2/0",
+        "port_number": 0,
+        "short_name": "f2/0"
+      },
+      {
+        "adapter_number": 2,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet2/1",
+        "port_number": 1,
+        "short_name": "f2/1"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "auto_delete_disks": true,
+      "aux": null,
+      "clock_divisor": 4,
+      "disk0": 0,
+      "disk1": 0,
+      "dynamips_id": 3,
+      "exec_area": 64,
+      "idlemax": 500,
+      "idlepc": "",
+      "idlesleep": 30,
+      "image": "c7200-adventerprisek9-mz.151-4.M2.image",
+      "image_md5sum": "d54b063e3d0b368a702ffb49f497825e",
+      "mac_addr": "ca03.d20b.0000",
+      "midplane": "vxr",
+      "mmap": true,
+      "npe": "npe-400",
+      "nvram": 512,
+      "platform": "c7200",
+      "power_supplies": [
+        1,
+        1
+      ],
+      "ram": 512,
+      "sensors": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "slot0": "C7200-IO-GE-E",
+      "slot1": "PA-2FE-TX",
+      "slot2": "PA-2FE-TX",
+      "slot3": null,
+      "slot4": null,
+      "slot5": null,
+      "slot6": null,
+      "sparsemem": true,
+      "system_id": "FTX0945W0MY",
+      "usage": ""
+    },
+    "status": "started",
+    "symbol": ":/symbols/router.svg",
+    "template_id": "611b98fd-3202-4422-8ca6-511f70c624fe",
+    "width": 66,
+    "x": 342,
+    "y": 53,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5016,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch1",
+      "x": -29,
+      "y": -23
+    },
+    "locked": false,
+    "name": "Switch1",
+    "node_directory": null,
+    "node_id": "bcc7da65-a38a-490f-be86-6c937090b24e",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": -260,
+    "y": -16,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5017,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch2",
+      "x": 10,
+      "y": -25
+    },
+    "locked": false,
+    "name": "Switch2",
+    "node_directory": null,
+    "node_id": "347e66cb-88e9-45a5-941e-bae397a1a277",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": -35,
+    "y": -91,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5018,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch3",
+      "x": 10,
+      "y": -25
+    },
+    "locked": false,
+    "name": "Switch3",
+    "node_directory": null,
+    "node_id": "c9eda2f4-8297-40d8-b56d-68e4946a5582",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": 339,
+    "y": -91,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5019,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch4",
+      "x": -21,
+      "y": -23
+    },
+    "locked": false,
+    "name": "Switch4",
+    "node_directory": null,
+    "node_id": "e6f0f987-f869-43ff-b025-ed24c56c7953",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": 339,
+    "y": 209,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5020,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 48,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "ESW1",
+      "x": 6,
+      "y": -25
+    },
+    "locked": false,
+    "name": "ESW1",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/dynamips/f49f9f1b-c7ac-4c9d-a984-9070073a8200",
+    "node_id": "f49f9f1b-c7ac-4c9d-a984-9070073a8200",
+    "node_type": "dynamips",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet0/0",
+        "port_number": 0,
+        "short_name": "f0/0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet0/1",
+        "port_number": 1,
+        "short_name": "f0/1"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/0",
+        "port_number": 0,
+        "short_name": "f1/0"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/1",
+        "port_number": 1,
+        "short_name": "f1/1"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/2",
+        "port_number": 2,
+        "short_name": "f1/2"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/3",
+        "port_number": 3,
+        "short_name": "f1/3"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/4",
+        "port_number": 4,
+        "short_name": "f1/4"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/5",
+        "port_number": 5,
+        "short_name": "f1/5"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/6",
+        "port_number": 6,
+        "short_name": "f1/6"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/7",
+        "port_number": 7,
+        "short_name": "f1/7"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/8",
+        "port_number": 8,
+        "short_name": "f1/8"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/9",
+        "port_number": 9,
+        "short_name": "f1/9"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/10",
+        "port_number": 10,
+        "short_name": "f1/10"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/11",
+        "port_number": 11,
+        "short_name": "f1/11"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/12",
+        "port_number": 12,
+        "short_name": "f1/12"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/13",
+        "port_number": 13,
+        "short_name": "f1/13"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/14",
+        "port_number": 14,
+        "short_name": "f1/14"
+      },
+      {
+        "adapter_number": 1,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "FastEthernet1/15",
+        "port_number": 15,
+        "short_name": "f1/15"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "auto_delete_disks": false,
+      "aux": null,
+      "clock_divisor": 8,
+      "disk0": 1,
+      "disk1": 0,
+      "dynamips_id": 4,
+      "exec_area": 64,
+      "idlemax": 500,
+      "idlepc": "0x602467a4",
+      "idlesleep": 30,
+      "image": "c3725-adventerprisek9-mz.124-25d.image",
+      "image_md5sum": "606484061b9e52e71d4f4ddab9af19e7",
+      "iomem": 5,
+      "mac_addr": "c204.7004.0000",
+      "mmap": true,
+      "nvram": 256,
+      "platform": "c3725",
+      "ram": 128,
+      "slot0": "GT96100-FE",
+      "slot1": "NM-16ESW",
+      "slot2": null,
+      "sparsemem": true,
+      "system_id": "FTX0945W0MY",
+      "usage": "",
+      "wic0": null,
+      "wic1": null,
+      "wic2": null
+    },
+    "status": "started",
+    "symbol": ":/symbols/multilayer_switch.svg",
+    "template_id": "3327d1d3-c64e-4800-8c92-cec671def1a9",
+    "width": 51,
+    "x": -470,
+    "y": -370,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5021,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch5",
+      "x": 10,
+      "y": -25
+    },
+    "locked": false,
+    "name": "Switch5",
+    "node_directory": null,
+    "node_id": "68abca2a-80c0-4fde-9500-1c8e485b81e5",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "dot1q",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 2
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 3
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": -750,
+    "y": -550,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5023 -m 6 -i 1 -F -R -s 10092 -c 10093 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5022,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC7",
+      "x": 18,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC7",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/522bb780-c41d-4085-a555-0ad97a888fe7",
+    "node_id": "522bb780-c41d-4085-a555-0ad97a888fe7",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -815,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5025 -m 7 -i 1 -F -R -s 10094 -c 10095 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5024,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC8",
+      "x": 17,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC8",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/c6e240ee-3b7c-4c9d-8303-2ffa9ae1b340",
+    "node_id": "c6e240ee-3b7c-4c9d-8303-2ffa9ae1b340",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -685,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5026,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch6",
+      "x": 10,
+      "y": -25
+    },
+    "locked": false,
+    "name": "Switch6",
+    "node_directory": null,
+    "node_id": "60b6981d-ef08-4eed-8c61-9a953115ef81",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "dot1q",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 4
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 5
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": -350,
+    "y": -550,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5028 -m 8 -i 1 -F -R -s 10096 -c 10097 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5027,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC9",
+      "x": 17,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC9",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/39f265e1-ba60-44d6-bdd6-b061f5782a12",
+    "node_id": "39f265e1-ba60-44d6-bdd6-b061f5782a12",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -415,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5030 -m 9 -i 1 -F -R -s 10098 -c 10099 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5029,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC10",
+      "x": 14,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC10",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/ef0d422d-b60a-4a4a-932d-1fbed4acd983",
+    "node_id": "ef0d422d-b60a-4a4a-932d-1fbed4acd983",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -285,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5031,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch7",
+      "x": 10,
+      "y": -25
+    },
+    "locked": false,
+    "name": "Switch7",
+    "node_directory": null,
+    "node_id": "18b368de-33ba-45a1-992a-6400483c6516",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "dot1q",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 6
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 7
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": 50,
+    "y": -550,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5033 -m 10 -i 1 -F -R -s 10100 -c 10101 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5032,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC11",
+      "x": 15,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC11",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/b97096b2-fe31-46ba-9bfd-92999d88b059",
+    "node_id": "b97096b2-fe31-46ba-9bfd-92999d88b059",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": -15,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5035 -m 11 -i 1 -F -R -s 10102 -c 10103 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5034,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC12",
+      "x": 15,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC12",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/ad3ff0c3-7340-4c97-a137-e186754685dd",
+    "node_id": "ad3ff0c3-7340-4c97-a137-e186754685dd",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": 115,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": null,
+    "compute_id": "local",
+    "console": 5036,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "none",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 32,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "Switch8",
+      "x": 10,
+      "y": -25
+    },
+    "locked": false,
+    "name": "Switch8",
+    "node_directory": null,
+    "node_id": "3353b9bc-f0cc-4e0c-9175-eb8c9433c914",
+    "node_type": "ethernet_switch",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet1",
+        "port_number": 1,
+        "short_name": "e1"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet2",
+        "port_number": 2,
+        "short_name": "e2"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet3",
+        "port_number": 3,
+        "short_name": "e3"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet4",
+        "port_number": 4,
+        "short_name": "e4"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet5",
+        "port_number": 5,
+        "short_name": "e5"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet6",
+        "port_number": 6,
+        "short_name": "e6"
+      },
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet7",
+        "port_number": 7,
+        "short_name": "e7"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {
+      "ports_mapping": [
+        {
+          "name": "Ethernet0",
+          "port_number": 0,
+          "type": "dot1q",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet1",
+          "port_number": 1,
+          "type": "access",
+          "vlan": 8
+        },
+        {
+          "name": "Ethernet2",
+          "port_number": 2,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet3",
+          "port_number": 3,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet4",
+          "port_number": 4,
+          "type": "access",
+          "vlan": 9
+        },
+        {
+          "name": "Ethernet5",
+          "port_number": 5,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet6",
+          "port_number": 6,
+          "type": "access",
+          "vlan": 1
+        },
+        {
+          "name": "Ethernet7",
+          "port_number": 7,
+          "type": "access",
+          "vlan": 1
+        }
+      ]
+    },
+    "status": "started",
+    "symbol": ":/symbols/ethernet_switch.svg",
+    "template_id": "1966b864-93e7-32d5-965f-001384eec461",
+    "width": 72,
+    "x": 450,
+    "y": -550,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5038 -m 12 -i 1 -F -R -s 10104 -c 10105 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5037,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC13",
+      "x": 15,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC13",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/30fda824-eb0b-46fd-a137-52fe95430da8",
+    "node_id": "30fda824-eb0b-46fd-a137-52fe95430da8",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": 385,
+    "y": -750,
+    "z": 1
+  },
+  {
+    "command_line": "/Applications/GNS3.app/Contents/MacOS/vpcs -p 5040 -m 13 -i 1 -F -R -s 10106 -c 10107 -t 127.0.0.1 startup.vpc",
+    "compute_id": "local",
+    "console": 5039,
+    "console_auto_start": false,
+    "console_host": "localhost",
+    "console_type": "telnet",
+    "custom_adapters": [],
+    "first_port_name": null,
+    "height": 59,
+    "label": {
+      "rotation": 0,
+      "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+      "text": "PC14",
+      "x": 14,
+      "y": -25
+    },
+    "locked": false,
+    "name": "PC14",
+    "node_directory": "/Users/victor/Documents/ECT_3ano/RC1/P/guides/guide4/untitled/project-files/vpcs/57ae8d07-b0c0-4b16-8a11-909fb42435d6",
+    "node_id": "57ae8d07-b0c0-4b16-8a11-909fb42435d6",
+    "node_type": "vpcs",
+    "port_name_format": "Ethernet{0}",
+    "port_segment_size": 0,
+    "ports": [
+      {
+        "adapter_number": 0,
+        "data_link_types": {
+          "Ethernet": "DLT_EN10MB"
+        },
+        "link_type": "ethernet",
+        "name": "Ethernet0",
+        "port_number": 0,
+        "short_name": "e0"
+      }
+    ],
+    "project_id": "81939abb-6d5b-4509-8fe8-9ffeb92ade7d",
+    "properties": {},
+    "status": "started",
+    "symbol": ":/symbols/vpcs_guest.svg",
+    "template_id": "19021f99-e36f-394d-b4a1-8aaa902ab9cc",
+    "width": 65,
+    "x": 515,
+    "y": -750,
+    "z": 1
+  }
+]
